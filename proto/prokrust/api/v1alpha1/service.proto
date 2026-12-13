@@ -170,6 +170,18 @@ message DeleteResourceRequest {
   string resource_version = 4;
   // TrainingStudy only. Absent preserves child TrainingRuns.
   StudyChildDeletionRequest study_children = 5;
+  // PredictionQuery only. Omit to require that the query has no dependants.
+  // Never combine this with study_children.
+  QueryCascadeRequest query_cascade = 6;
+}
+
+// Explicit consent to cancel active work and delete an exact set of query resources.
+message QueryCascadeRequest {
+  // Use the same identifier on retries. Supply between 8 and 64 characters.
+  string request_id = 1;
+  // Copy all reviewed children, including their UIDs, from query_cascade in
+  // ReviewDeletionResponse. Changes to the inventory require another review.
+  repeated ResourceReference children = 2;
 }
 
 // Opt-in list of exact TrainingRun children to remove when deleting a study.
@@ -239,6 +251,26 @@ message ReviewDeletionResponse {
   string retention_notice = 8;
   // Present for TrainingStudy. Child removal requires separate explicit consent.
   StudyChildDeletionReview study_children = 9;
+  // Present for a PredictionQuery when the server can review a cascade. Permission
+  // to delete the query alone is independent of permission to remove its children.
+  QueryCascadeReview query_cascade = 10;
+}
+
+// Preview deletion of a prediction query and the workloads and models bound to it.
+// Snapshots and externally stored artifact bytes are retained.
+message QueryCascadeReview {
+  // Exact runs, studies and models in this namespace. Each trial appears once.
+  repeated ResourceReference children = 1;
+  // Runs that may require cancellation or cleanup before removal.
+  uint32 active_count = 2;
+  // True only when this complete inventory can be submitted for deletion.
+  bool allowed = 3;
+  // False when authorization checks could not be completed.
+  bool permissions_known = 4;
+  // Explanation of a blocked or incomplete review and what to resolve.
+  string reason = 5;
+  // Resources that prevent deletion, including consumers outside the query.
+  repeated ResourceReference blockers = 6;
 }
 
 // Child inventory and access evidence for a possible TrainingStudy deletion.
