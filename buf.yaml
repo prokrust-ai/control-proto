@@ -1,0 +1,20 @@
+version: v2
+modules:
+  - path: proto
+    name: buf.build/prokrust/control
+lint:
+  use:
+    - STANDARD
+  # These services share established resource request and response types.
+  ignore_only:
+    RPC_REQUEST_RESPONSE_UNIQUE:
+      - proto/prokrust/api/v1alpha1/service.proto
+      - proto/prokrust/api/v1alpha1/providers.proto
+    RPC_REQUEST_STANDARD_NAME:
+      - proto/prokrust/api/v1alpha1/service.proto
+    RPC_RESPONSE_STANDARD_NAME:
+      - proto/prokrust/api/v1alpha1/service.proto
+      - proto/prokrust/api/v1alpha1/providers.proto
+breaking:
+  use:
+    - FILE

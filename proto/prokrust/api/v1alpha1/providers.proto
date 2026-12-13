@@ -1,0 +1,473 @@
+syntax = "proto3";
+
+package prokrust.api.v1alpha1;
+
+import "prokrust/api/v1alpha1/service.proto";
+
+// An exact, descriptor-registered namespaced Kubernetes resource type.
+message ConnectionType {
+  // Exact Kubernetes API group and version advertised by the provider.
+  //
+  // **Example** `"synthetic.sources.prokrust.ai/v1"`
+  string api_version = 1;
+  // Case-sensitive Kubernetes kind of the resource to resolve.
+  //
+  // **Example** `"SyntheticConnection"`
+  string kind = 2;
+}
+
+// Select the workspace whose connector descriptors should be discovered.
+message ListConnectorProvidersRequest {
+  // Kubernetes workspace namespace for the operation. Use the namespace in which the selected
+  // resource lives.
+  string namespace = 1;
+}
+
+// A supported version of a provider’s source selector and its validation schema.
+message SelectorForm {
+  // Selector schema version. Use a version advertised by the provider.
+  string schema_version = 1;
+  // True identifies the provider’s preferred selector version for new resources.
+  bool default_for_new = 2;
+  // UTF-8 JSON Schema bytes. ProtoJSON encodes bytes as base64. Decode to validate the
+  // corresponding configuration.
+  bytes schema_json = 3;
+}
+
+// A registered namespaced connection kind and the JSON Schema for its spec.
+message ConnectionForm {
+  // Registered group, version, and kind used to create or read this connection type.
+  ConnectionType type = 1;
+  // Plural Kubernetes resource name used for discovery and access checks.
+  string plural = 2;
+  // UTF-8 JSON Schema bytes. ProtoJSON encodes bytes as base64. Decode to validate the
+  // corresponding configuration.
+  bytes schema_json = 3;
+  // Human-readable provider or connection label. Use the registered identity for API calls.
+  string display_name = 4;
+}
+
+// Installed release, supported connection types, selector versions, and capabilities for a
+// connector.
+message ConnectorProvider {
+  // Stable provider identifier from its descriptor. Use it to select the installed connector
+  // release.
+  string id = 1;
+  // Provider release version. Match its documentation to this value when configuring selectors.
+  string release = 2;
+  // Whether this installation enables the provider for connection and discovery operations.
+  bool enabled = 3;
+  // Connection types and schemas exposed by this provider.
+  repeated ConnectionForm connections = 4;
+  // Supported selector schemas. Identify the default when creating a new source selection.
+  repeated SelectorForm selectors = 5;
+  // Operations advertised by the provider. Check this list before requesting discovery or
+  // profiling support.
+  repeated string capabilities = 6;
+  // Human-readable provider or connection label. Use the registered identity for API calls.
+  string display_name = 7;
+}
+
+// Provider descriptors and enablement visible in the requested workspace.
+message ListConnectorProvidersResponse {
+  // Providers visible for this workspace, including their enabled state and installed
+  // descriptors.
+  repeated ConnectorProvider providers = 1;
+}
+
+// Select a registered type and supply its validated connection configuration.
+message CreateSourceConnectionRequest {
+  // Kubernetes workspace namespace for the operation. Use the namespace in which the selected
+  // resource lives.
+  string namespace = 1;
+  // Registered Kubernetes connection type. Use the API version and kind advertised by
+  // ListConnectorProviders.
+  ConnectionType type = 2;
+  // Kubernetes metadata.name of the selected resource in this namespace.
+  string name = 3;
+  // UTF-8 bytes containing the complete JSON spec for the registered connection kind.
+  // Base64-encode the bytes for ProtoJSON. Kubernetes admission enforces immutable
+  // configuration.
+  //
+  // **Example** `"eyJzZWVkIjo0MiwicGFydGl0aW9ucyI6Miwicm93c1BlclBhcnRpdGlvbiI6NjR9"`
+  bytes spec_json = 4;
+}
+
+// Identify one connection of an exact registered Kubernetes type.
+message GetSourceConnectionRequest {
+  // Kubernetes workspace namespace for the operation. Use the namespace in which the selected
+  // resource lives.
+  string namespace = 1;
+  // Registered Kubernetes connection type. Use the API version and kind advertised by
+  // ListConnectorProviders.
+  ConnectionType type = 2;
+  // Kubernetes metadata.name of the selected resource in this namespace.
+  string name = 3;
+}
+
+// Select a registered type and a bounded Kubernetes resource page.
+message ListSourceConnectionsRequest {
+  // Kubernetes workspace namespace for the operation. Use the namespace in which the selected
+  // resource lives.
+  string namespace = 1;
+  // Registered Kubernetes connection type. Use the API version and kind advertised by
+  // ListConnectorProviders.
+  ConnectionType type = 2;
+  // Opaque Kubernetes list continuation. Leave empty on the first call.
+  string continue_token = 3;
+  // Zero uses 12 connections per page. Set 1 through 12 to request a smaller page.
+  uint32 page_size = 4;
+}
+
+// One page of connections of the requested type.
+message ListSourceConnectionsResponse {
+  // Registered connections returned on the current page.
+  repeated Resource connections = 1;
+  // Opaque Kubernetes list continuation. Leave empty on the first call.
+  string continue_token = 2;
+}
+
+// Pin one current connection by UID and resource version before deletion.
+message DeleteSourceConnectionRequest {
+  // Kubernetes workspace namespace for the operation. Use the namespace in which the selected
+  // resource lives.
+  string namespace = 1;
+  // Registered Kubernetes connection type. Use the API version and kind advertised by
+  // ListConnectorProviders.
+  ConnectionType type = 2;
+  // Kubernetes metadata.name of the selected resource in this namespace.
+  string name = 3;
+  // Kubernetes metadata.uid identifying this particular object. Read it from the resource before
+  // targeting an existing instance.
+  string uid = 4;
+  // Opaque Kubernetes resource version. Copy the value from a current read. Preserve it as a
+  // string.
+  string resource_version = 5;
+}
+
+// Exact connection instance passed to a provider discovery operation.
+message SourceConnectionRef {
+  // Registered Kubernetes connection type. Use the API version and kind advertised by
+  // ListConnectorProviders.
+  ConnectionType type = 1;
+  // Kubernetes metadata.name of the selected resource in this namespace.
+  string name = 2;
+  // Kubernetes metadata.uid identifying this particular object. Read it from the resource before
+  // targeting an existing instance.
+  string uid = 3;
+}
+
+// Selector schema version and encoded configuration understood by the chosen provider.
+message SourceSelector {
+  // Selector schema version. Use a version advertised by the provider.
+  //
+  // **Example** `"v1"`
+  string schema_version = 1;
+  // UTF-8 JSON bytes conforming to this selector version. Encode the bytes as base64 in
+  // ProtoJSON.
+  //
+  // **Example** `"eyJkYXRhc2V0IjoiZXZlbnRzIn0="`
+  bytes config_json = 2;
+}
+
+// Check one pinned connection using the provider runtime.
+message ProbeSourceConnectionRequest {
+  // Kubernetes workspace namespace for the operation. Use the namespace in which the selected
+  // resource lives.
+  string namespace = 1;
+  // Registered connection identity to authorize and probe, browse, or inspect.
+  SourceConnectionRef connection = 2;
+}
+
+// Browse source entries at the provider root or under a selected parent.
+message BrowseConnectorSourcesRequest {
+  // Kubernetes workspace namespace for the operation. Use the namespace in which the selected
+  // resource lives.
+  string namespace = 1;
+  // Registered connection identity to authorize and probe, browse, or inspect.
+  SourceConnectionRef connection = 2;
+  // Optional parent selector for browsing below a source. Omit to browse the provider root.
+  SourceSelector parent = 3;
+  // Zero requests 100 entries from the provider. Set up to 1000 for another page size.
+  uint32 page_size = 4;
+  // Opaque provider continuation bytes from the previous browse response. Encode them as base64
+  // in ProtoJSON.
+  bytes page_token = 5;
+}
+
+// Inspect one selected source through an exact connection instance.
+message InspectConnectorSourceRequest {
+  // Kubernetes workspace namespace for the operation. Use the namespace in which the selected
+  // resource lives.
+  string namespace = 1;
+  // Registered connection identity to authorize and probe, browse, or inspect.
+  SourceConnectionRef connection = 2;
+  // Provider selector identifying one source, including its schema version and UTF-8 JSON
+  // configuration.
+  SourceSelector selector = 3;
+}
+
+// Canonical connector ProtoJSON, preserving optional fields and integer precision.
+message ConnectorDiscoveryResponse {
+  // Connector protocol response serialized as UTF-8 ProtoJSON bytes. Decode the outer base64
+  // field before reading the inner message.
+  bytes response_json = 1;
+}
+
+// Discover the installed connector descriptors, manage their registered connection resources,
+// and invoke supported discovery operations on a pinned connection. Calls use the caller’s
+// workspace access. Source discovery requires an enabled provider and an authorized
+// connection.
+//
+// **Audience** Installation
+service ProviderCatalogService {
+  // Discover providers visible in a workspace. Use each registered connection type and selector
+  // schema to build subsequent requests. The example shows selected provider metadata. The full
+  // descriptor includes schemas and capabilities.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics"
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "providers": [
+  //     {
+  //       "id": "prokrust.ai/synthetic",
+  //       "release": "1.1.0-rc.1",
+  //       "enabled": true,
+  //       "displayName": "Synthetic Events"
+  //     }
+  //   ]
+  // }
+  // ```
+  rpc ListConnectorProviders(ListConnectorProvidersRequest) returns (ListConnectorProvidersResponse);
+  // Create a descriptor-registered connection. Encode its complete JSON spec as UTF-8 bytes,
+  // then base64 for ProtoJSON. Use the schema from ListConnectorProviders. Use
+  // ListConnectorProviders for the registered group, version, and kind. Disabled providers
+  // reject creation.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics",
+  //   "name": "source",
+  //   "type": {
+  //     "apiVersion": "synthetic.sources.prokrust.ai/v1",
+  //     "kind": "SyntheticConnection"
+  //   },
+  //   "specJson": "eyJzZWVkIjo0MiwicGFydGl0aW9ucyI6Miwicm93c1BlclBhcnRpdGlvbiI6NjR9"
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics",
+  //   "name": "source",
+  //   "uid": "5cd3c9cd-1f14-51be-8e21-45591e3e0065",
+  //   "resourceVersion": "42",
+  //   "generation": "1",
+  //   "creationTimestamp": "2026-05-12T10:00:00Z",
+  //   "spec": {
+  //     "seed": 42,
+  //     "partitions": 2,
+  //     "rowsPerPartition": 64
+  //   }
+  // }
+  // ```
+  rpc CreateSourceConnection(CreateSourceConnectionRequest) returns (Resource);
+  // Read a registered connection by exact API version, kind, namespace, and name.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics",
+  //   "name": "source",
+  //   "type": {
+  //     "apiVersion": "synthetic.sources.prokrust.ai/v1",
+  //     "kind": "SyntheticConnection"
+  //   }
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics",
+  //   "name": "source",
+  //   "uid": "5cd3c9cd-1f14-51be-8e21-45591e3e0065",
+  //   "resourceVersion": "42",
+  //   "generation": "1",
+  //   "creationTimestamp": "2026-05-12T10:00:00Z",
+  //   "spec": {
+  //     "seed": 42,
+  //     "partitions": 2,
+  //     "rowsPerPartition": 64
+  //   }
+  // }
+  // ```
+  rpc GetSourceConnection(GetSourceConnectionRequest) returns (Resource);
+  // List one registered connection type in a workspace. Continue using the token returned by
+  // Kubernetes.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics",
+  //   "type": {
+  //     "apiVersion": "synthetic.sources.prokrust.ai/v1",
+  //     "kind": "SyntheticConnection"
+  //   },
+  //   "pageSize": 10
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "connections": [
+  //     {
+  //       "namespace": "analytics",
+  //       "name": "source",
+  //       "uid": "5cd3c9cd-1f14-51be-8e21-45591e3e0065",
+  //       "resourceVersion": "42",
+  //       "generation": "1",
+  //       "creationTimestamp": "2026-05-12T10:00:00Z",
+  //       "spec": {
+  //         "seed": 42,
+  //         "partitions": 2,
+  //         "rowsPerPartition": 64
+  //       }
+  //     }
+  //   ]
+  // }
+  // ```
+  rpc ListSourceConnections(ListSourceConnectionsRequest) returns (ListSourceConnectionsResponse);
+  // Request deletion of the registered connection using the UID and resource version from a
+  // current read. Returns deletionRequested after Kubernetes accepts foreground deletion with
+  // both preconditions.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics",
+  //   "type": {
+  //     "apiVersion": "synthetic.sources.prokrust.ai/v1",
+  //     "kind": "SyntheticConnection"
+  //   },
+  //   "name": "source",
+  //   "uid": "5cd3c9cd-1f14-51be-8e21-45591e3e0065",
+  //   "resourceVersion": "42"
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "deletionRequested": true
+  // }
+  // ```
+  rpc DeleteSourceConnection(DeleteSourceConnectionRequest) returns (DeleteResourceResponse);
+  // Run the enabled provider’s access probe against the pinned connection. Decode responseJson
+  // as UTF-8 connector ProtoJSON. The example decodes to a positive usability result. The
+  // connection UID must still match the caller-readable object.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics",
+  //   "connection": {
+  //     "type": {
+  //       "apiVersion": "synthetic.sources.prokrust.ai/v1",
+  //       "kind": "SyntheticConnection"
+  //     },
+  //     "name": "source",
+  //     "uid": "5cd3c9cd-1f14-51be-8e21-45591e3e0065"
+  //   }
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "responseJson": "eyJ1c2FibGUiOnRydWV9"
+  // }
+  // ```
+  rpc ProbeSourceConnection(ProbeSourceConnectionRequest) returns (ConnectorDiscoveryResponse);
+  // Browse one bounded page of sources. Omit parent to browse the root. Pass a returned token
+  // back as opaque bytes. The example decodes to a selectable events entry.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics",
+  //   "connection": {
+  //     "type": {
+  //       "apiVersion": "synthetic.sources.prokrust.ai/v1",
+  //       "kind": "SyntheticConnection"
+  //     },
+  //     "name": "source",
+  //     "uid": "5cd3c9cd-1f14-51be-8e21-45591e3e0065"
+  //   },
+  //   "pageSize": 10
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "responseJson": "eyJlbnRyaWVzIjpbeyJkaXNwbGF5TmFtZSI6IkV2ZW50cyIsImNhdGVnb3J5IjoiZml4dHVyZSIsInNlbGVjdGFibGUiOnRydWUsInNlbGVjdG9yIjp7InNjaGVtYVZlcnNpb24iOiJ2MSIsImNhbm9uaWNhbEpzb24iOiJleUprWVhSaGMyVjBJam9pWlhabGJuUnpJbjA9In19XX0="
+  // }
+  // ```
+  rpc BrowseConnectorSources(BrowseConnectorSourcesRequest) returns (ConnectorDiscoveryResponse);
+  // Inspect one source using the selector version and configuration advertised by the enabled
+  // provider. The example decodes to selected metadata from the Synthetic connector.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics",
+  //   "connection": {
+  //     "type": {
+  //       "apiVersion": "synthetic.sources.prokrust.ai/v1",
+  //       "kind": "SyntheticConnection"
+  //     },
+  //     "name": "source",
+  //     "uid": "5cd3c9cd-1f14-51be-8e21-45591e3e0065"
+  //   },
+  //   "selector": {
+  //     "schemaVersion": "v1",
+  //     "configJson": "eyJkYXRhc2V0IjoiZXZlbnRzIn0="
+  //   }
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "responseJson": "eyJkZXRlY3RlZEZvcm1hdHMiOlsiY3N2Il0sIm1ldGFkYXRhIjp7ImVzdGltYXRlZFJvd3MiOiIxMjgiLCJlc3RpbWF0ZWRPYmplY3RzIjoiMiIsImJhc2lzIjoic3ludGhldGljLWdlbmVyYXRvci1tZXRhZGF0YSJ9fQ=="
+  // }
+  // ```
+  rpc InspectConnectorSource(InspectConnectorSourceRequest) returns (ConnectorDiscoveryResponse);
+}

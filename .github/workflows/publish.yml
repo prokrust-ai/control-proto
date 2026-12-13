@@ -1,0 +1,13 @@
+name: Publish schemas
+on:
+  push:
+    tags: ['**']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.ref_protected && github.event.created && !github.event.deleted && !github.event.forced
+    uses: prokrust-ai/connector-releases/.github/workflows/buf.yml@v1.0.3

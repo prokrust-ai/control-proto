@@ -1,0 +1,336 @@
+syntax = "proto3";
+
+package prokrust.api.v1alpha1;
+
+// Read controller-published namespace or installation reports using the caller’s Kubernetes
+// permission to get the corresponding fixed-name ConfigMap. Activation is a separate
+// administrator view of the cluster-scoped LicenseActivation named default.
+//
+// **Audience** Installation
+service LicensingService {
+  // Read a published license report with the caller’s permission to get its fixed ConfigMap.
+  // Namespace scope reports that workspace. Installation scope requires read access in the
+  // system namespace.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "scope": "LICENSE_REPORT_SCOPE_NAMESPACE",
+  //   "namespace": "analytics"
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "status": {
+  //     "schemaVersion": 1,
+  //     "scope": "LICENSE_REPORT_SCOPE_NAMESPACE",
+  //     "namespace": "analytics",
+  //     "snapshotId": "59f75909-275c-54c4-8887-8e6bb6f0a3d9",
+  //     "generatedAtUnixSeconds": "1778580000",
+  //     "state": "LICENSE_REPORT_STATE_ACTIVE",
+  //     "collectionSuccess": true,
+  //     "admissionAllowed": true
+  //   }
+  // }
+  // ```
+  rpc GetLicenseStatus(GetLicenseStatusRequest) returns (GetLicenseStatusResponse);
+  // Page through workload usage from one collection frame. Pass expectedSnapshotId from
+  // GetLicenseStatus to keep the first page aligned with that report.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "scope": "LICENSE_REPORT_SCOPE_NAMESPACE",
+  //   "namespace": "analytics",
+  //   "pageSize": 25,
+  //   "expectedSnapshotId": "59f75909-275c-54c4-8887-8e6bb6f0a3d9"
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "workloads": [
+  //     {
+  //       "namespace": "analytics",
+  //       "kind": "TrainingRun",
+  //       "name": "train-values",
+  //       "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
+  //       "class": "LICENSE_WORKLOAD_CLASS_TRAINING",
+  //       "reserved": {
+  //         "cpuMillis": "2000"
+  //       },
+  //       "allocated": {
+  //         "cpuMillis": "1000"
+  //       },
+  //       "runningWorkers": 1
+  //     }
+  //   ],
+  //   "scope": "LICENSE_REPORT_SCOPE_NAMESPACE",
+  //   "namespace": "analytics",
+  //   "snapshotId": "59f75909-275c-54c4-8887-8e6bb6f0a3d9",
+  //   "collectionSuccess": true,
+  //   "generatedAtUnixSeconds": "1778580000"
+  // }
+  // ```
+  rpc ListLicenseWorkloads(ListLicenseWorkloadsRequest) returns (ListLicenseWorkloadsResponse);
+  // Read the administrator view of cluster-scoped LicenseActivation/default. The caller needs
+  // get permission on that resource. Read this view again to check progress after publishing a
+  // requested TXT record.
+  //
+  // **Request**
+  //
+  // ```json
+  // {}
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "uid": "cf8946fe-0f57-5212-91ad-b0b41633d7ec",
+  //   "resourceVersion": "42",
+  //   "ready": true,
+  //   "message": "Installation entitlement active",
+  //   "retryIntervalSeconds": 15
+  // }
+  // ```
+  rpc GetLicenseActivation(GetLicenseActivationRequest) returns (GetLicenseActivationResponse);
+}
+
+// Visibility boundary of a published license report.
+enum LicenseReportScope {
+  // No scope was selected. Select an explicit scope in report requests.
+  LICENSE_REPORT_SCOPE_UNSPECIFIED = 0;
+  // Read only the report and workload usage for the requested workspace.
+  LICENSE_REPORT_SCOPE_NAMESPACE = 1;
+  // Read installation-wide usage. The caller needs read access to the system namespace report.
+  LICENSE_REPORT_SCOPE_INSTALLATION = 2;
+}
+
+// State of the reported installation entitlement or its collection.
+enum LicenseReportState {
+  // The report does not identify an entitlement state.
+  LICENSE_REPORT_STATE_UNSPECIFIED = 0;
+  // Activation is pending. Check the activation view for the next verification step.
+  LICENSE_REPORT_STATE_PENDING = 1;
+  // A verified entitlement is active. Check collection freshness and admissionAllowed.
+  LICENSE_REPORT_STATE_ACTIVE = 2;
+  // The entitlement has expired. Inspect activation and renewal status.
+  LICENSE_REPORT_STATE_EXPIRED = 3;
+  // The report cannot establish a usable licensing state. Check report collection and its
+  // timestamp.
+  LICENSE_REPORT_STATE_UNAVAILABLE = 4;
+}
+
+// Admission and accounting category of the selected workload.
+enum LicenseWorkloadClass {
+  // No workload class is identified.
+  LICENSE_WORKLOAD_CLASS_UNSPECIFIED = 0;
+  // Capacity is attributed to training.
+  LICENSE_WORKLOAD_CLASS_TRAINING = 1;
+  // Capacity is attributed to batch prediction.
+  LICENSE_WORKLOAD_CLASS_PREDICTION = 2;
+  // Capacity is attributed to online serving.
+  LICENSE_WORKLOAD_CLASS_SERVING = 3;
+}
+
+// Licensing subsystem check represented by an observation.
+enum LicenseReportConditionKind {
+  // The check has no reported category.
+  LICENSE_REPORT_CONDITION_KIND_UNSPECIFIED = 0;
+  // Whether the controller confirmed license activation.
+  LICENSE_REPORT_CONDITION_KIND_ACTIVATION = 1;
+  // Whether the most recent renewal check succeeded.
+  LICENSE_REPORT_CONDITION_KIND_RENEWAL = 2;
+  // Whether public usage collection completed for this frame.
+  LICENSE_REPORT_CONDITION_KIND_COLLECTION = 3;
+}
+
+// Result of one activation, renewal, or data-collection check.
+message LicenseReportCondition {
+  // Which licensing check this observation represents.
+  LicenseReportConditionKind kind = 1;
+  // True when the identified check succeeded in this report.
+  bool status = 2;
+}
+
+// CPU and GPU quantities used for allowance and usage accounting.
+message LicenseCapacity {
+  // CPU capacity in thousandths of a core. For example, 2000 represents two cores.
+  //
+  // **Example** `"2000"`
+  uint64 cpu_millis = 1;
+  // Number of GPU devices in this capacity amount.
+  uint32 gpus = 2;
+}
+
+// Verified by the controller. CPU/GPU limits are installation-shared, rather than namespace
+// entitlements. Absence means no known verified allowance.
+message LicenseAllowance {
+  // Installation-wide CPU and GPU entitlement verified by the controller.
+  LicenseCapacity capacity = 1;
+  // Entitlement expiry in seconds since the Unix epoch. Compare with the report timestamp.
+  uint64 expires_at_unix_seconds = 2;
+  // True means workloads across the installation draw on the same verified allowance.
+  bool installation_shared = 3;
+}
+
+// Capacity reserved by workload owners and capacity allocated to admitted workers.
+message LicenseUsageTotals {
+  // Durable owner envelopes, including closing/unresolved allocations and serving rollout
+  // headroom. This is the licensing capacity debit.
+  LicenseCapacity reserved = 1;
+  // Exact limits of UID-matched observed, execution-enabled nonterminal Pods with the licensing
+  // scheduling gate removed. Includes Pending and deleting Pods until terminal; this is
+  // allocated capacity, not measured CPU usage.
+  LicenseCapacity allocated = 2;
+}
+
+// Capacity and worker counts attributed to one Kubernetes workload UID.
+message LicenseWorkloadUsage {
+  // Kubernetes workspace namespace for the operation. Use the namespace in which the selected
+  // resource lives.
+  string namespace = 1;
+  // Kubernetes kind of the workload owner.
+  string kind = 2;
+  // Kubernetes metadata.name of the selected resource in this namespace.
+  string name = 3;
+  // Kubernetes metadata.uid identifying this particular object. Read it from the resource before
+  // targeting an existing instance.
+  string uid = 4;
+  // Workload class used by license admission and capacity accounting.
+  LicenseWorkloadClass class = 5;
+  // Capacity reserved for this owner, including unresolved or closing reservations.
+  LicenseCapacity reserved = 6;
+  // Capacity allocated to admitted, nonterminal workload pods matched to their UIDs.
+  LicenseCapacity allocated = 7;
+  // Number of admitted workers attributed to this owner.
+  uint32 admitted_workers = 8;
+  // Number of observed workers counted in allocated capacity.
+  uint32 allocated_workers = 9;
+  // Number of observed workers currently reported as running.
+  uint32 running_workers = 10;
+  // Number of workers still held by the licensing scheduling gate.
+  uint32 gated_workers = 11;
+  // Number of workers whose admission or capacity reservation remains unresolved.
+  uint32 unresolved_workers = 12;
+  // True when this owner’s reservation is closing and can still consume reserved capacity.
+  bool closing = 13;
+}
+
+// Entitlement, freshness, and usage for one complete collection frame.
+message LicenseStatus {
+  // Version of the controller’s public report format.
+  uint32 schema_version = 1;
+  // Whether the published report covers one workspace or the installation.
+  LicenseReportScope scope = 2;
+  // Workspace name for a namespace report. Empty for an installation report.
+  string namespace = 3;
+  // Opaque random UUID identifying a complete collection frame.
+  string snapshot_id = 4;
+  // Report collection time in seconds since the Unix epoch.
+  uint64 generated_at_unix_seconds = 5;
+  // Controller-reported or freshness-adjusted licensing state. Read it together with stale and
+  // collectionSuccess.
+  LicenseReportState state = 6;
+  // Whether the controller completed this collection frame successfully.
+  bool collection_success = 7;
+  // Computed by the API: failed collection, age >90 seconds, or >30 seconds in the future. Stale
+  // flags do not assert that real admission has stopped.
+  bool stale = 8;
+  // Verified installation-wide allowance when known. Compare with usage at the same scope and
+  // snapshot.
+  LicenseAllowance allowance = 9;
+  // Reserved and allocated usage for the requested scope.
+  LicenseUsageTotals usage = 10;
+  // Whether the last reported entitlement renewal failed. Check expiration and report freshness.
+  bool renewal_failed = 11;
+  // Last-known grant eligibility. Interpret together with collection freshness.
+  bool admission_allowed = 12;
+  // Activation, renewal, and collection checks from the selected report.
+  repeated LicenseReportCondition conditions = 13;
+}
+
+// Choose the visibility boundary of the license report to read.
+message GetLicenseStatusRequest {
+  // Required; unspecified/unknown values are rejected.
+  LicenseReportScope scope = 1;
+  // Required for namespace scope; must be empty for installation scope.
+  string namespace = 2;
+}
+
+// Public license report returned for one authorized scope.
+message GetLicenseStatusResponse {
+  // Public license status for the requested scope and collection frame.
+  LicenseStatus status = 1;
+}
+
+// Select one report scope and optionally pin the collection before paging.
+message ListLicenseWorkloadsRequest {
+  // Required report scope. Choose NAMESPACE or INSTALLATION explicitly.
+  LicenseReportScope scope = 1;
+  // Required for namespace scope. Leave empty for installation scope.
+  string namespace = 2;
+  // Zero defaults to 100; maximum 500.
+  uint32 page_size = 3;
+  // Opaque token bound to scope, namespace, snapshot, ConfigMap resourceVersion and offset.
+  // Changed reports reject the page rather than mixing frames.
+  string page_token = 4;
+  // Optional first-page binding to a preceding GetLicenseStatus response. A different snapshot
+  // rejects with Aborted.
+  string expected_snapshot_id = 5;
+}
+
+// One page of workload accounting from the same collection frame.
+message ListLicenseWorkloadsResponse {
+  // Workload-level capacity observations included in this report page.
+  repeated LicenseWorkloadUsage workloads = 1;
+  // Opaque continuation for the next page. Stop when it is empty.
+  string next_page_token = 2;
+  // Opaque collection-frame identifier. Use it to bind status and workload pages to the same
+  // snapshot.
+  string snapshot_id = 3;
+  // Report collection time in seconds since the Unix epoch.
+  uint64 generated_at_unix_seconds = 4;
+  // Whether the controller completed this collection frame successfully.
+  bool collection_success = 5;
+  // True when the collected data is too old, inconsistent in time, or from a failed collection.
+  bool stale = 6;
+  // Scope of the collection frame that supplied this page.
+  LicenseReportScope scope = 7;
+  // Workspace for a namespace report. Empty for an installation-wide report.
+  string namespace = 8;
+}
+
+// Read the fixed installation activation object. The empty request needs no resource name or
+// workspace.
+message GetLicenseActivationRequest {}
+
+// Administrator-visible activation readiness and any DNS ownership challenge.
+message GetLicenseActivationResponse {
+  // Kubernetes metadata.uid identifying this particular object. Read it from the resource before
+  // targeting an existing instance.
+  string uid = 1;
+  // Opaque Kubernetes resource version. Copy the value from a current read. Preserve it as a
+  // string.
+  string resource_version = 2;
+  // Whether LicenseActivation/default reports Ready for the installation.
+  bool ready = 3;
+  // DNS TXT record name to publish while activation awaits ownership verification.
+  string dns_name = 4;
+  // DNS TXT record value to publish at dnsName for the current challenge.
+  string dns_value = 5;
+  // Human-readable activation progress or error to inspect when ready is false.
+  string message = 6;
+  // The Operator automatically retries pending DNS activation every 15 seconds, plus the
+  // duration of its current reconciliation. A manual UI status check reads this view; it does
+  // not force renewal or bypass DNS verification.
+  uint32 retry_interval_seconds = 7;
+}
