@@ -10,4 +10,4 @@ permissions:
 jobs:
   publish:
     if: github.ref_protected && github.event.created && !github.event.deleted && !github.event.forced
-    uses: prokrust-ai/connector-releases/.github/workflows/buf.yml@v1.0.3
+    uses: prokrust-ai/github-workflows/.github/workflows/buf.yml@v1.0.5
