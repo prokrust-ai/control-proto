@@ -73,6 +73,24 @@ message UpdateResourceRequest {
   google.protobuf.Struct spec = 5;
 }
 
+// Change the display title on one namespaced resource while preserving its identity and spec.
+message SetResourceTitleRequest {
+  // Kubernetes kind. Choose PredictionQuery, TrainingRun, TrainingStudy, Model, PredictionRun,
+  // InferenceEndpoint, Table, Graph, TableSnapshot, or GraphSnapshot.
+  string kind = 1;
+  // Workspace namespace containing the resource.
+  string namespace = 2;
+  // Kubernetes metadata.name of the resource. Keep this name when following references.
+  string name = 3;
+  // Current UID from a read of the selected resource. A replacement requires a new review.
+  string uid = 4;
+  // Opaque Kubernetes resource version from the same read. Refresh after a conflict.
+  string resource_version = 5;
+  // Single-line plain text for prokrust.ai/title. Supply this field explicitly. Leading and
+  // trailing whitespace is trimmed. Send an empty string to clear the annotation.
+  optional string title = 6;
+}
+
 // Select one Kubernetes object by workspace and name.
 message GetResourceRequest {
   // Kubernetes workspace namespace for the operation. Use the namespace in which the selected
@@ -1368,6 +1386,44 @@ message GetTableSnapshotProfileResponse {
 //
 // **Audience** Installation
 service CatalogService {
+  // Set or clear a resource display title using the caller’s Kubernetes patch permission.
+  // The operation checks UID and resource version. Manage namespace titles through GitOps.
+  //
+  // **Request**
+  //
+  // ```json
+  // {
+  //   "kind": "PredictionQuery",
+  //   "namespace": "analytics",
+  //   "name": "value-query",
+  //   "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
+  //   "resourceVersion": "42",
+  //   "title": "Event value forecast"
+  // }
+  // ```
+  //
+  // **Response**
+  //
+  // ```json
+  // {
+  //   "namespace": "analytics",
+  //   "name": "value-query",
+  //   "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
+  //   "resourceVersion": "43",
+  //   "generation": "1",
+  //   "creationTimestamp": "2026-05-12T10:00:00Z",
+  //   "annotations": {
+  //     "prokrust.ai/title": "Event value forecast"
+  //   },
+  //   "spec": {
+  //     "graphRef": {
+  //       "name": "events-graph"
+  //     },
+  //     "pql": "PREDICT events.value FOR EACH events.event_id"
+  //   }
+  // }
+  // ```
+  rpc SetResourceTitle(SetResourceTitleRequest) returns (Resource);
   // Create a SnapshotBuild in the workspace from its complete Kubernetes spec. Copy the target
   // UID and data request digest from the snapshot. Choose the ordinal for this build attempt.
   //
