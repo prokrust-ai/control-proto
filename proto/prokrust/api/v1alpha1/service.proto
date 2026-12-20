@@ -101,7 +101,7 @@ message GetResourceRequest {
   // Name of the object to read. For ArtifactStore, BallistaCluster, and ProkrustPolicy use
   // default.
   //
-  // **Example** `"events"`
+  // **Example** `"products"`
   string name = 2;
 }
 
@@ -1395,10 +1395,10 @@ service CatalogService {
   // {
   //   "kind": "PredictionQuery",
   //   "namespace": "analytics",
-  //   "name": "value-query",
+  //   "name": "price-query",
   //   "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
   //   "resourceVersion": "42",
-  //   "title": "Event value forecast"
+  //   "title": "Estimate the first listed price"
   // }
   // ```
   //
@@ -1407,19 +1407,19 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "value-query",
+  //   "name": "price-query",
   //   "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
   //   "resourceVersion": "43",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "annotations": {
-  //     "prokrust.ai/title": "Event value forecast"
+  //     "prokrust.ai/title": "Estimate the first listed price"
   //   },
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
-  //     "pql": "PREDICT events.value FOR EACH events.event_id"
+  //     "pql": "PREDICT products.first_price FOR EACH products.id"
   //   }
   // }
   // ```
@@ -1432,14 +1432,14 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "build-events",
+  //   "name": "build-products",
   //   "spec": {
   //     "request": {
   //       "requestId": "retry-001",
   //       "ordinal": 1,
   //       "snapshotRef": {
   //         "kind": "TableSnapshot",
-  //         "name": "events-snapshot",
+  //         "name": "products-snapshot",
   //         "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226"
   //       },
   //       "dataRequestDigest": "sha256:fda8e2881d694c1a37a2bd187acc3c9b1e0b31fd202c091901ba7ce1c8a5e93b"
@@ -1453,7 +1453,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "build-events",
+  //   "name": "build-products",
   //   "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -1464,7 +1464,7 @@ service CatalogService {
   //       "ordinal": 1,
   //       "snapshotRef": {
   //         "kind": "TableSnapshot",
-  //         "name": "events-snapshot",
+  //         "name": "products-snapshot",
   //         "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226"
   //       },
   //       "dataRequestDigest": "sha256:fda8e2881d694c1a37a2bd187acc3c9b1e0b31fd202c091901ba7ce1c8a5e93b"
@@ -1481,7 +1481,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "build-events"
+  //   "name": "build-products"
   // }
   // ```
   //
@@ -1490,7 +1490,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "build-events",
+  //   "name": "build-products",
   //   "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -1501,7 +1501,7 @@ service CatalogService {
   //       "ordinal": 1,
   //       "snapshotRef": {
   //         "kind": "TableSnapshot",
-  //         "name": "events-snapshot",
+  //         "name": "products-snapshot",
   //         "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226"
   //       },
   //       "dataRequestDigest": "sha256:fda8e2881d694c1a37a2bd187acc3c9b1e0b31fd202c091901ba7ce1c8a5e93b"
@@ -1529,7 +1529,7 @@ service CatalogService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "build-events",
+  //       "name": "build-products",
   //       "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //       "resourceVersion": "42",
   //       "generation": "1",
@@ -1540,7 +1540,7 @@ service CatalogService {
   //           "ordinal": 1,
   //           "snapshotRef": {
   //             "kind": "TableSnapshot",
-  //             "name": "events-snapshot",
+  //             "name": "products-snapshot",
   //             "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226"
   //           },
   //           "dataRequestDigest": "sha256:fda8e2881d694c1a37a2bd187acc3c9b1e0b31fd202c091901ba7ce1c8a5e93b"
@@ -1560,7 +1560,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "build-events",
+  //   "name": "build-products",
   //   "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6"
   // }
   // ```
@@ -1572,7 +1572,7 @@ service CatalogService {
   //   "type": "WATCH_EVENT_TYPE_SNAPSHOT",
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "build-events",
+  //     "name": "build-products",
   //     "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -1583,7 +1583,7 @@ service CatalogService {
   //         "ordinal": 1,
   //         "snapshotRef": {
   //           "kind": "TableSnapshot",
-  //           "name": "events-snapshot",
+  //           "name": "products-snapshot",
   //           "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226"
   //         },
   //         "dataRequestDigest": "sha256:fda8e2881d694c1a37a2bd187acc3c9b1e0b31fd202c091901ba7ce1c8a5e93b"
@@ -1601,7 +1601,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "build-events",
+  //   "name": "build-products",
   //   "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //   "resourceVersion": "42"
   // }
@@ -1613,7 +1613,7 @@ service CatalogService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "build-events",
+  //     "name": "build-products",
   //     "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //     "resourceVersion": "43",
   //     "generation": "1",
@@ -1624,7 +1624,7 @@ service CatalogService {
   //         "ordinal": 1,
   //         "snapshotRef": {
   //           "kind": "TableSnapshot",
-  //           "name": "events-snapshot",
+  //           "name": "products-snapshot",
   //           "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226"
   //         },
   //         "dataRequestDigest": "sha256:fda8e2881d694c1a37a2bd187acc3c9b1e0b31fd202c091901ba7ce1c8a5e93b"
@@ -1646,7 +1646,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "build-events",
+  //   "name": "build-products",
   //   "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //   "resourceVersion": "42"
   // }
@@ -1658,7 +1658,7 @@ service CatalogService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "build-events",
+  //     "name": "build-products",
   //     "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -1669,7 +1669,7 @@ service CatalogService {
   //         "ordinal": 1,
   //         "snapshotRef": {
   //           "kind": "TableSnapshot",
-  //           "name": "events-snapshot",
+  //           "name": "products-snapshot",
   //           "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226"
   //         },
   //         "dataRequestDigest": "sha256:fda8e2881d694c1a37a2bd187acc3c9b1e0b31fd202c091901ba7ce1c8a5e93b"
@@ -1688,7 +1688,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "build-events",
+  //   "name": "build-products",
   //   "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6"
   // }
   // ```
@@ -1715,7 +1715,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "build-events",
+  //   "name": "build-products",
   //   "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //   "podName": "worker-0",
   //   "container": "main",
@@ -1742,7 +1742,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "kind": "TableSnapshot",
   //   "requestId": "retry-001"
@@ -1765,7 +1765,7 @@ service CatalogService {
   //       "ordinal": 1,
   //       "snapshotRef": {
   //         "kind": "TableSnapshot",
-  //         "name": "events-snapshot",
+  //         "name": "products-snapshot",
   //         "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226"
   //       },
   //       "dataRequestDigest": "sha256:fda8e2881d694c1a37a2bd187acc3c9b1e0b31fd202c091901ba7ce1c8a5e93b"
@@ -1781,7 +1781,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events",
+  //   "name": "prepare-products",
   //   "uid": "31ac6f19-054f-5aae-b389-794e31eaf935",
   //   "resourceVersion": "42"
   // }
@@ -1792,20 +1792,21 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events",
+  //   "name": "prepare-products",
   //   "uid": "31ac6f19-054f-5aae-b389-794e31eaf935",
   //   "resourceVersion": "43",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
   //     "coverage": {
-  //       "completeThrough": "2026-05-12T10:00:00Z"
+  //       "completeFrom": "2009-12-01T07:45:00Z",
+  //       "completeThrough": "2011-12-09T12:50:00Z"
   //     },
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "snapshotTemplate": {}
   //       }
   //     },
@@ -1837,11 +1838,11 @@ service CatalogService {
   // {
   //   "roots": [
   //     {
-  //       "id": "analytics/TrainingRun/train-values/91c90b29-d618-5dbf-bc4b-391c5aababcd",
+  //       "id": "analytics/TrainingRun/train-prices/91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //       "resourceRef": {
   //         "namespace": "analytics",
   //         "kind": "TrainingRun",
-  //         "name": "train-values",
+  //         "name": "train-prices",
   //         "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   //       },
   //       "resourceVersion": "42",
@@ -1864,7 +1865,7 @@ service CatalogService {
   //   "rootRef": {
   //     "namespace": "analytics",
   //     "kind": "TrainingRun",
-  //     "name": "train-values",
+  //     "name": "train-prices",
   //     "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   //   },
   //   "pageSize": 10
@@ -1877,11 +1878,11 @@ service CatalogService {
   // {
   //   "nodes": [
   //     {
-  //       "id": "analytics/TrainingRun/train-values/91c90b29-d618-5dbf-bc4b-391c5aababcd",
+  //       "id": "analytics/TrainingRun/train-prices/91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //       "resourceRef": {
   //         "namespace": "analytics",
   //         "kind": "TrainingRun",
-  //         "name": "train-values",
+  //         "name": "train-prices",
   //         "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   //       },
   //       "resourceVersion": "42",
@@ -1904,7 +1905,7 @@ service CatalogService {
   //   "ownerRef": {
   //     "namespace": "analytics",
   //     "kind": "TrainingRun",
-  //     "name": "train-values",
+  //     "name": "train-prices",
   //     "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   //   },
   //   "pageSize": 10
@@ -1927,7 +1928,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa"
   // }
   // ```
@@ -1939,12 +1940,12 @@ service CatalogService {
   //   "snapshotRef": {
   //     "namespace": "analytics",
   //     "kind": "TableSnapshot",
-  //     "name": "events-snapshot",
+  //     "name": "products-snapshot",
   //     "uid": "db607470-6181-53ce-91b8-615446c4e0fa"
   //   },
   //   "scope": "FullSnapshot",
   //   "manifestDigest": "sha256:05b3abf2579a5eb66403cd78be557fd860633a1fe2103c7642030defe32c657f",
-  //   "rowCount": "128",
+  //   "rowCount": "4619",
   //   "publishedArtifactDigest": "sha256:c7c5c1d70c5dec4416ab6158afd0b223ef40c29b1dc1f97ed9428b94d4cadb1c"
   // }
   // ```
@@ -1958,7 +1959,7 @@ service CatalogService {
   // {
   //   "namespace": "analytics",
   //   "snapshotKind": "TableSnapshot",
-  //   "parentName": "events",
+  //   "parentName": "products",
   //   "pageSize": 10
   // }
   // ```
@@ -1970,7 +1971,7 @@ service CatalogService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "events-snapshot",
+  //       "name": "products-snapshot",
   //       "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //       "resourceVersion": "42",
   //       "generation": "1",
@@ -1978,14 +1979,15 @@ service CatalogService {
   //       "spec": {
   //         "data": {
   //           "tableRef": {
-  //             "name": "events",
+  //             "name": "products",
   //             "uid": "17bfeac6-baf4-5465-ae61-1fcd073ab5f2",
   //             "generation": 1,
   //             "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
   //           },
   //           "expectedTableDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6",
   //           "coverage": {
-  //             "completeThrough": "2026-05-12T10:00:00Z"
+  //             "completeFrom": "2009-12-01T07:45:00Z",
+  //             "completeThrough": "2011-12-09T12:50:00Z"
   //           },
   //           "source": {
   //             "mode": "ResolveCurrent"
@@ -2370,7 +2372,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events",
+  //   "name": "products",
   //   "uid": "a577ec80-2558-5740-88b6-155296d2e599",
   //   "resourceVersion": "42"
   // }
@@ -2382,7 +2384,7 @@ service CatalogService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "events",
+  //     "name": "products",
   //     "uid": "a577ec80-2558-5740-88b6-155296d2e599",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -2390,33 +2392,52 @@ service CatalogService {
   //     "spec": {
   //       "source": {
   //         "connectionRef": {
-  //           "apiVersion": "synthetic.sources.prokrust.ai/v1",
-  //           "kind": "SyntheticConnection",
-  //           "name": "source"
+  //           "apiVersion": "sources.prokrust.ai/v1beta1",
+  //           "kind": "GitHubConnection",
+  //           "name": "uci-retail-github"
   //         },
   //         "selector": {
   //           "schemaVersion": "v1",
   //           "config": {
-  //             "dataset": "events"
+  //             "path": "uci-retail/v1/products.parquet"
   //           }
   //         }
   //       },
+  //       "primaryKey": "id",
+  //       "eventTime": "created_at",
+  //       "featureTimePolicy": "RowEventTime",
   //       "columns": [
   //         {
-  //           "name": "event_id",
-  //           "physicalType": "Utf8",
+  //           "name": "id",
+  //           "physicalType": "Int64",
   //           "semanticType": "Id",
   //           "feature": false
   //         },
   //         {
-  //           "name": "value",
+  //           "name": "created_at",
+  //           "physicalType": "TimestampNanosecondUtc",
+  //           "semanticType": "Timestamp",
+  //           "feature": false
+  //         },
+  //         {
+  //           "name": "stock_code",
+  //           "physicalType": "Utf8",
+  //           "semanticType": "Categorical",
+  //           "feature": true
+  //         },
+  //         {
+  //           "name": "stock_family",
+  //           "physicalType": "Utf8",
+  //           "semanticType": "Categorical",
+  //           "feature": true
+  //         },
+  //         {
+  //           "name": "first_price",
   //           "physicalType": "Float64",
   //           "semanticType": "Numerical",
-  //           "feature": true
+  //           "feature": false
   //         }
-  //       ],
-  //       "primaryKey": "event_id",
-  //       "featureTimePolicy": "Static"
+  //       ]
   //     }
   //   },
   //   "deletionRequested": true
@@ -2431,7 +2452,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph",
+  //   "name": "products-graph",
   //   "uid": "21668e0d-cd17-5cdd-bd22-6c0b584b21a9",
   //   "resourceVersion": "42"
   // }
@@ -2443,16 +2464,16 @@ service CatalogService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "events-graph",
+  //     "name": "products-graph",
   //     "uid": "21668e0d-cd17-5cdd-bd22-6c0b584b21a9",
   //     "resourceVersion": "42",
   //     "generation": "1",
   //     "creationTimestamp": "2026-05-12T10:00:00Z",
   //     "spec": {
   //       "tables": {
-  //         "events": {
+  //         "products": {
   //           "tableRef": {
-  //             "name": "events"
+  //             "name": "products"
   //           }
   //         }
   //       },
@@ -2471,7 +2492,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "resourceVersion": "42"
   // }
@@ -2483,7 +2504,7 @@ service CatalogService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "events-snapshot",
+  //     "name": "products-snapshot",
   //     "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -2491,14 +2512,15 @@ service CatalogService {
   //     "spec": {
   //       "data": {
   //         "tableRef": {
-  //           "name": "events",
+  //           "name": "products",
   //           "uid": "17bfeac6-baf4-5465-ae61-1fcd073ab5f2",
   //           "generation": 1,
   //           "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
   //         },
   //         "expectedTableDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6",
   //         "coverage": {
-  //           "completeThrough": "2026-05-12T10:00:00Z"
+  //           "completeFrom": "2009-12-01T07:45:00Z",
+  //           "completeThrough": "2011-12-09T12:50:00Z"
   //         },
   //         "source": {
   //           "mode": "ResolveCurrent"
@@ -2518,7 +2540,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph-snapshot",
+  //   "name": "products-graph-snapshot",
   //   "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2",
   //   "resourceVersion": "42"
   // }
@@ -2530,7 +2552,7 @@ service CatalogService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "events-graph-snapshot",
+  //     "name": "products-graph-snapshot",
   //     "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -2538,7 +2560,7 @@ service CatalogService {
   //     "spec": {
   //       "data": {
   //         "graphRef": {
-  //           "name": "events-graph",
+  //           "name": "products-graph",
   //           "uid": "07a43e9d-0b29-5681-a27f-3eeb77e209be",
   //           "generation": 1,
   //           "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
@@ -2547,8 +2569,8 @@ service CatalogService {
   //         "formatVersion": "prokrust.graph/v2",
   //         "samplerVersion": "prokrust.sampler/v1",
   //         "tableSnapshots": {
-  //           "events": {
-  //             "name": "events-snapshot",
+  //           "products": {
+  //             "name": "products-snapshot",
   //             "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226",
   //             "artifactDigest": "sha256:a24f9f019381d4c071608fa7ed700a44ea2879f0d1ae614069668671e13af510",
   //             "dataIdentity": "sha256:8a2144119702b4ffb0b24b311c4667ce8e22cdcc420c24b8abe5b7f0d87099ad"
@@ -2569,7 +2591,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "value-query",
+  //   "name": "price-query",
   //   "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
   //   "resourceVersion": "42"
   // }
@@ -2581,16 +2603,16 @@ service CatalogService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "value-query",
+  //     "name": "price-query",
   //     "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
   //     "resourceVersion": "42",
   //     "generation": "1",
   //     "creationTimestamp": "2026-05-12T10:00:00Z",
   //     "spec": {
   //       "graphRef": {
-  //         "name": "events-graph"
+  //         "name": "products-graph"
   //       },
-  //       "pql": "PREDICT events.value FOR EACH events.event_id"
+  //       "pql": "PREDICT products.first_price FOR EACH products.id"
   //     }
   //   },
   //   "deletionRequested": true
@@ -2605,7 +2627,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events",
+  //   "name": "prepare-products",
   //   "uid": "31ac6f19-054f-5aae-b389-794e31eaf935",
   //   "resourceVersion": "42"
   // }
@@ -2617,20 +2639,21 @@ service CatalogService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "prepare-events",
+  //     "name": "prepare-products",
   //     "uid": "31ac6f19-054f-5aae-b389-794e31eaf935",
   //     "resourceVersion": "42",
   //     "generation": "1",
   //     "creationTimestamp": "2026-05-12T10:00:00Z",
   //     "spec": {
   //       "graphRef": {
-  //         "name": "events-graph"
+  //         "name": "products-graph"
   //       },
   //       "coverage": {
-  //         "completeThrough": "2026-05-12T10:00:00Z"
+  //         "completeFrom": "2009-12-01T07:45:00Z",
+  //         "completeThrough": "2011-12-09T12:50:00Z"
   //       },
   //       "tables": {
-  //         "events": {
+  //         "products": {
   //           "snapshotTemplate": {}
   //         }
   //       }
@@ -2648,7 +2671,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events",
+  //   "name": "products",
   //   "uid": "a577ec80-2558-5740-88b6-155296d2e599",
   //   "kind": "Table"
   // }
@@ -2660,7 +2683,7 @@ service CatalogService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "events",
+  //     "name": "products",
   //     "uid": "a577ec80-2558-5740-88b6-155296d2e599",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -2668,33 +2691,52 @@ service CatalogService {
   //     "spec": {
   //       "source": {
   //         "connectionRef": {
-  //           "apiVersion": "synthetic.sources.prokrust.ai/v1",
-  //           "kind": "SyntheticConnection",
-  //           "name": "source"
+  //           "apiVersion": "sources.prokrust.ai/v1beta1",
+  //           "kind": "GitHubConnection",
+  //           "name": "uci-retail-github"
   //         },
   //         "selector": {
   //           "schemaVersion": "v1",
   //           "config": {
-  //             "dataset": "events"
+  //             "path": "uci-retail/v1/products.parquet"
   //           }
   //         }
   //       },
+  //       "primaryKey": "id",
+  //       "eventTime": "created_at",
+  //       "featureTimePolicy": "RowEventTime",
   //       "columns": [
   //         {
-  //           "name": "event_id",
-  //           "physicalType": "Utf8",
+  //           "name": "id",
+  //           "physicalType": "Int64",
   //           "semanticType": "Id",
   //           "feature": false
   //         },
   //         {
-  //           "name": "value",
+  //           "name": "created_at",
+  //           "physicalType": "TimestampNanosecondUtc",
+  //           "semanticType": "Timestamp",
+  //           "feature": false
+  //         },
+  //         {
+  //           "name": "stock_code",
+  //           "physicalType": "Utf8",
+  //           "semanticType": "Categorical",
+  //           "feature": true
+  //         },
+  //         {
+  //           "name": "stock_family",
+  //           "physicalType": "Utf8",
+  //           "semanticType": "Categorical",
+  //           "feature": true
+  //         },
+  //         {
+  //           "name": "first_price",
   //           "physicalType": "Float64",
   //           "semanticType": "Numerical",
-  //           "feature": true
+  //           "feature": false
   //         }
-  //       ],
-  //       "primaryKey": "event_id",
-  //       "featureTimePolicy": "Static"
+  //       ]
   //     }
   //   },
   //   "allowed": false,
@@ -2702,7 +2744,7 @@ service CatalogService {
   //   "dependants": [
   //     {
   //       "kind": "Graph",
-  //       "name": "events-graph",
+  //       "name": "products-graph",
   //       "uid": "21668e0d-cd17-5cdd-bd22-6c0b584b21a9"
   //     }
   //   ]
@@ -2717,16 +2759,17 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events",
+  //   "name": "prepare-products",
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
   //     "coverage": {
-  //       "completeThrough": "2026-05-12T10:00:00Z"
+  //       "completeFrom": "2009-12-01T07:45:00Z",
+  //       "completeThrough": "2011-12-09T12:50:00Z"
   //     },
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "snapshotTemplate": {}
   //       }
   //     }
@@ -2739,16 +2782,17 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events",
+  //   "name": "prepare-products",
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
   //     "coverage": {
-  //       "completeThrough": "2026-05-12T10:00:00Z"
+  //       "completeFrom": "2009-12-01T07:45:00Z",
+  //       "completeThrough": "2011-12-09T12:50:00Z"
   //     },
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "snapshotTemplate": {}
   //       }
   //     }
@@ -2756,7 +2800,7 @@ service CatalogService {
   //   "status": {
   //     "advisory": true,
   //     "prospectiveTables": {
-  //       "events": {
+  //       "products": {
   //         "snapshotTemplate": {}
   //       }
   //     },
@@ -2776,16 +2820,17 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events",
+  //   "name": "prepare-products",
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
   //     "coverage": {
-  //       "completeThrough": "2026-05-12T10:00:00Z"
+  //       "completeFrom": "2009-12-01T07:45:00Z",
+  //       "completeThrough": "2011-12-09T12:50:00Z"
   //     },
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "snapshotTemplate": {}
   //       }
   //     }
@@ -2798,20 +2843,21 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events",
+  //   "name": "prepare-products",
   //   "uid": "31ac6f19-054f-5aae-b389-794e31eaf935",
   //   "resourceVersion": "42",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
   //     "coverage": {
-  //       "completeThrough": "2026-05-12T10:00:00Z"
+  //       "completeFrom": "2009-12-01T07:45:00Z",
+  //       "completeThrough": "2011-12-09T12:50:00Z"
   //     },
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "snapshotTemplate": {}
   //       }
   //     }
@@ -2827,7 +2873,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events"
+  //   "name": "prepare-products"
   // }
   // ```
   //
@@ -2836,20 +2882,21 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events",
+  //   "name": "prepare-products",
   //   "uid": "31ac6f19-054f-5aae-b389-794e31eaf935",
   //   "resourceVersion": "42",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
   //     "coverage": {
-  //       "completeThrough": "2026-05-12T10:00:00Z"
+  //       "completeFrom": "2009-12-01T07:45:00Z",
+  //       "completeThrough": "2011-12-09T12:50:00Z"
   //     },
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "snapshotTemplate": {}
   //       }
   //     }
@@ -2876,20 +2923,21 @@ service CatalogService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "prepare-events",
+  //       "name": "prepare-products",
   //       "uid": "31ac6f19-054f-5aae-b389-794e31eaf935",
   //       "resourceVersion": "42",
   //       "generation": "1",
   //       "creationTimestamp": "2026-05-12T10:00:00Z",
   //       "spec": {
   //         "graphRef": {
-  //           "name": "events-graph"
+  //           "name": "products-graph"
   //         },
   //         "coverage": {
-  //           "completeThrough": "2026-05-12T10:00:00Z"
+  //           "completeFrom": "2009-12-01T07:45:00Z",
+  //           "completeThrough": "2011-12-09T12:50:00Z"
   //         },
   //         "tables": {
-  //           "events": {
+  //           "products": {
   //             "snapshotTemplate": {}
   //           }
   //         }
@@ -2908,14 +2956,14 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events",
+  //   "name": "prepare-products",
   //   "uid": "31ac6f19-054f-5aae-b389-794e31eaf935",
   //   "resourceVersion": "42",
   //   "commandId": "retry-001",
   //   "sequence": "1",
   //   "failedBuildRefs": [
   //     {
-  //       "name": "build-events",
+  //       "name": "build-products",
   //       "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //       "ordinal": 1
   //     }
@@ -2928,20 +2976,21 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "prepare-events",
+  //   "name": "prepare-products",
   //   "uid": "31ac6f19-054f-5aae-b389-794e31eaf935",
   //   "resourceVersion": "43",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
   //     "coverage": {
-  //       "completeThrough": "2026-05-12T10:00:00Z"
+  //       "completeFrom": "2009-12-01T07:45:00Z",
+  //       "completeThrough": "2011-12-09T12:50:00Z"
   //     },
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "snapshotTemplate": {}
   //       }
   //     },
@@ -2951,7 +3000,7 @@ service CatalogService {
   //         "sequence": 1,
   //         "failedBuildRefs": [
   //           {
-  //             "name": "build-events",
+  //             "name": "build-products",
   //             "uid": "7ed5f1f4-990e-51f4-a2d4-2397f01135e6",
   //             "ordinal": 1
   //           }
@@ -3600,7 +3649,7 @@ service CatalogService {
   rpc CreateProkrustPolicy(CreateResourceRequest) returns (Resource);
   // Read the named ProkrustPolicy in one workspace. Compare generation with
   // status.observedGeneration when interpreting a controller result. The response example uses
-  // synthetic image digests and identities. Use the values resolved in your installation.
+  // illustrative image digests and identities. Use the values resolved in your installation.
   //
   // **Request**
   //
@@ -4333,45 +4382,68 @@ service CatalogService {
   // ```
   rpc ListS3Connections(ListResourcesRequest) returns (ListResourcesResponse);
 
-  // Create a Table in the workspace from its complete Kubernetes spec. Use the selector schema
-  // registered for the referenced connection type.
+  // Create a Table from its complete Kubernetes spec. Copy the connection's API version,
+  // kind and name into connectionRef. Use a selector supported by that provider.
+  // The example selects one Parquet file from a public GitHub repository. You need
+  // permission to read the connection and create tables in the workspace.
+  // The price query uses first_price as its target, so the table excludes that column
+  // from the input features.
   //
   // **Request**
   //
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events",
+  //   "name": "products",
   //   "spec": {
   //     "source": {
   //       "connectionRef": {
-  //         "apiVersion": "synthetic.sources.prokrust.ai/v1",
-  //         "kind": "SyntheticConnection",
-  //         "name": "source"
+  //         "apiVersion": "sources.prokrust.ai/v1beta1",
+  //         "kind": "GitHubConnection",
+  //         "name": "uci-retail-github"
   //       },
   //       "selector": {
   //         "schemaVersion": "v1",
   //         "config": {
-  //           "dataset": "events"
+  //           "path": "uci-retail/v1/products.parquet"
   //         }
   //       }
   //     },
+  //     "primaryKey": "id",
+  //     "eventTime": "created_at",
+  //     "featureTimePolicy": "RowEventTime",
   //     "columns": [
   //       {
-  //         "name": "event_id",
-  //         "physicalType": "Utf8",
+  //         "name": "id",
+  //         "physicalType": "Int64",
   //         "semanticType": "Id",
   //         "feature": false
   //       },
   //       {
-  //         "name": "value",
+  //         "name": "created_at",
+  //         "physicalType": "TimestampNanosecondUtc",
+  //         "semanticType": "Timestamp",
+  //         "feature": false
+  //       },
+  //       {
+  //         "name": "stock_code",
+  //         "physicalType": "Utf8",
+  //         "semanticType": "Categorical",
+  //         "feature": true
+  //       },
+  //       {
+  //         "name": "stock_family",
+  //         "physicalType": "Utf8",
+  //         "semanticType": "Categorical",
+  //         "feature": true
+  //       },
+  //       {
+  //         "name": "first_price",
   //         "physicalType": "Float64",
   //         "semanticType": "Numerical",
-  //         "feature": true
+  //         "feature": false
   //       }
-  //     ],
-  //     "primaryKey": "event_id",
-  //     "featureTimePolicy": "Static"
+  //     ]
   //   }
   // }
   // ```
@@ -4381,7 +4453,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events",
+  //   "name": "products",
   //   "uid": "a577ec80-2558-5740-88b6-155296d2e599",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -4389,33 +4461,52 @@ service CatalogService {
   //   "spec": {
   //     "source": {
   //       "connectionRef": {
-  //         "apiVersion": "synthetic.sources.prokrust.ai/v1",
-  //         "kind": "SyntheticConnection",
-  //         "name": "source"
+  //         "apiVersion": "sources.prokrust.ai/v1beta1",
+  //         "kind": "GitHubConnection",
+  //         "name": "uci-retail-github"
   //       },
   //       "selector": {
   //         "schemaVersion": "v1",
   //         "config": {
-  //           "dataset": "events"
+  //           "path": "uci-retail/v1/products.parquet"
   //         }
   //       }
   //     },
+  //     "primaryKey": "id",
+  //     "eventTime": "created_at",
+  //     "featureTimePolicy": "RowEventTime",
   //     "columns": [
   //       {
-  //         "name": "event_id",
-  //         "physicalType": "Utf8",
+  //         "name": "id",
+  //         "physicalType": "Int64",
   //         "semanticType": "Id",
   //         "feature": false
   //       },
   //       {
-  //         "name": "value",
+  //         "name": "created_at",
+  //         "physicalType": "TimestampNanosecondUtc",
+  //         "semanticType": "Timestamp",
+  //         "feature": false
+  //       },
+  //       {
+  //         "name": "stock_code",
+  //         "physicalType": "Utf8",
+  //         "semanticType": "Categorical",
+  //         "feature": true
+  //       },
+  //       {
+  //         "name": "stock_family",
+  //         "physicalType": "Utf8",
+  //         "semanticType": "Categorical",
+  //         "feature": true
+  //       },
+  //       {
+  //         "name": "first_price",
   //         "physicalType": "Float64",
   //         "semanticType": "Numerical",
-  //         "feature": true
+  //         "feature": false
   //       }
-  //     ],
-  //     "primaryKey": "event_id",
-  //     "featureTimePolicy": "Static"
+  //     ]
   //   }
   // }
   // ```
@@ -4429,39 +4520,58 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events",
+  //   "name": "products",
   //   "uid": "a577ec80-2558-5740-88b6-155296d2e599",
   //   "resourceVersion": "42",
   //   "spec": {
   //     "source": {
   //       "connectionRef": {
-  //         "apiVersion": "synthetic.sources.prokrust.ai/v1",
-  //         "kind": "SyntheticConnection",
-  //         "name": "source"
+  //         "apiVersion": "sources.prokrust.ai/v1beta1",
+  //         "kind": "GitHubConnection",
+  //         "name": "uci-retail-github"
   //       },
   //       "selector": {
   //         "schemaVersion": "v1",
   //         "config": {
-  //           "dataset": "events"
+  //           "path": "uci-retail/v1/products.parquet"
   //         }
   //       }
   //     },
+  //     "primaryKey": "id",
+  //     "eventTime": "created_at",
+  //     "featureTimePolicy": "RowEventTime",
   //     "columns": [
   //       {
-  //         "name": "event_id",
-  //         "physicalType": "Utf8",
+  //         "name": "id",
+  //         "physicalType": "Int64",
   //         "semanticType": "Id",
   //         "feature": false
   //       },
   //       {
-  //         "name": "value",
+  //         "name": "created_at",
+  //         "physicalType": "TimestampNanosecondUtc",
+  //         "semanticType": "Timestamp",
+  //         "feature": false
+  //       },
+  //       {
+  //         "name": "stock_code",
+  //         "physicalType": "Utf8",
+  //         "semanticType": "Categorical",
+  //         "feature": false
+  //       },
+  //       {
+  //         "name": "stock_family",
+  //         "physicalType": "Utf8",
+  //         "semanticType": "Categorical",
+  //         "feature": true
+  //       },
+  //       {
+  //         "name": "first_price",
   //         "physicalType": "Float64",
   //         "semanticType": "Numerical",
   //         "feature": false
   //       }
-  //     ],
-  //     "primaryKey": "event_id",
-  //     "featureTimePolicy": "Static"
+  //     ]
   //   }
   // }
   // ```
@@ -4471,7 +4581,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events",
+  //   "name": "products",
   //   "uid": "a577ec80-2558-5740-88b6-155296d2e599",
   //   "resourceVersion": "43",
   //   "generation": "2",
@@ -4479,33 +4589,52 @@ service CatalogService {
   //   "spec": {
   //     "source": {
   //       "connectionRef": {
-  //         "apiVersion": "synthetic.sources.prokrust.ai/v1",
-  //         "kind": "SyntheticConnection",
-  //         "name": "source"
+  //         "apiVersion": "sources.prokrust.ai/v1beta1",
+  //         "kind": "GitHubConnection",
+  //         "name": "uci-retail-github"
   //       },
   //       "selector": {
   //         "schemaVersion": "v1",
   //         "config": {
-  //           "dataset": "events"
+  //           "path": "uci-retail/v1/products.parquet"
   //         }
   //       }
   //     },
+  //     "primaryKey": "id",
+  //     "eventTime": "created_at",
+  //     "featureTimePolicy": "RowEventTime",
   //     "columns": [
   //       {
-  //         "name": "event_id",
-  //         "physicalType": "Utf8",
+  //         "name": "id",
+  //         "physicalType": "Int64",
   //         "semanticType": "Id",
   //         "feature": false
   //       },
   //       {
-  //         "name": "value",
+  //         "name": "created_at",
+  //         "physicalType": "TimestampNanosecondUtc",
+  //         "semanticType": "Timestamp",
+  //         "feature": false
+  //       },
+  //       {
+  //         "name": "stock_code",
+  //         "physicalType": "Utf8",
+  //         "semanticType": "Categorical",
+  //         "feature": false
+  //       },
+  //       {
+  //         "name": "stock_family",
+  //         "physicalType": "Utf8",
+  //         "semanticType": "Categorical",
+  //         "feature": true
+  //       },
+  //       {
+  //         "name": "first_price",
   //         "physicalType": "Float64",
   //         "semanticType": "Numerical",
   //         "feature": false
   //       }
-  //     ],
-  //     "primaryKey": "event_id",
-  //     "featureTimePolicy": "Static"
+  //     ]
   //   }
   // }
   // ```
@@ -4526,7 +4655,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events"
+  //   "name": "products"
   // }
   // ```
   //
@@ -4535,7 +4664,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events",
+  //   "name": "products",
   //   "uid": "a577ec80-2558-5740-88b6-155296d2e599",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -4543,33 +4672,52 @@ service CatalogService {
   //   "spec": {
   //     "source": {
   //       "connectionRef": {
-  //         "apiVersion": "synthetic.sources.prokrust.ai/v1",
-  //         "kind": "SyntheticConnection",
-  //         "name": "source"
+  //         "apiVersion": "sources.prokrust.ai/v1beta1",
+  //         "kind": "GitHubConnection",
+  //         "name": "uci-retail-github"
   //       },
   //       "selector": {
   //         "schemaVersion": "v1",
   //         "config": {
-  //           "dataset": "events"
+  //           "path": "uci-retail/v1/products.parquet"
   //         }
   //       }
   //     },
+  //     "primaryKey": "id",
+  //     "eventTime": "created_at",
+  //     "featureTimePolicy": "RowEventTime",
   //     "columns": [
   //       {
-  //         "name": "event_id",
-  //         "physicalType": "Utf8",
+  //         "name": "id",
+  //         "physicalType": "Int64",
   //         "semanticType": "Id",
   //         "feature": false
   //       },
   //       {
-  //         "name": "value",
+  //         "name": "created_at",
+  //         "physicalType": "TimestampNanosecondUtc",
+  //         "semanticType": "Timestamp",
+  //         "feature": false
+  //       },
+  //       {
+  //         "name": "stock_code",
+  //         "physicalType": "Utf8",
+  //         "semanticType": "Categorical",
+  //         "feature": true
+  //       },
+  //       {
+  //         "name": "stock_family",
+  //         "physicalType": "Utf8",
+  //         "semanticType": "Categorical",
+  //         "feature": true
+  //       },
+  //       {
+  //         "name": "first_price",
   //         "physicalType": "Float64",
   //         "semanticType": "Numerical",
-  //         "feature": true
+  //         "feature": false
   //       }
-  //     ],
-  //     "primaryKey": "event_id",
-  //     "featureTimePolicy": "Static"
+  //     ]
   //   }
   // }
   // ```
@@ -4593,7 +4741,7 @@ service CatalogService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "events",
+  //       "name": "products",
   //       "uid": "a577ec80-2558-5740-88b6-155296d2e599",
   //       "resourceVersion": "42",
   //       "generation": "1",
@@ -4601,33 +4749,52 @@ service CatalogService {
   //       "spec": {
   //         "source": {
   //           "connectionRef": {
-  //             "apiVersion": "synthetic.sources.prokrust.ai/v1",
-  //             "kind": "SyntheticConnection",
-  //             "name": "source"
+  //             "apiVersion": "sources.prokrust.ai/v1beta1",
+  //             "kind": "GitHubConnection",
+  //             "name": "uci-retail-github"
   //           },
   //           "selector": {
   //             "schemaVersion": "v1",
   //             "config": {
-  //               "dataset": "events"
+  //               "path": "uci-retail/v1/products.parquet"
   //             }
   //           }
   //         },
+  //         "primaryKey": "id",
+  //         "eventTime": "created_at",
+  //         "featureTimePolicy": "RowEventTime",
   //         "columns": [
   //           {
-  //             "name": "event_id",
-  //             "physicalType": "Utf8",
+  //             "name": "id",
+  //             "physicalType": "Int64",
   //             "semanticType": "Id",
   //             "feature": false
   //           },
   //           {
-  //             "name": "value",
+  //             "name": "created_at",
+  //             "physicalType": "TimestampNanosecondUtc",
+  //             "semanticType": "Timestamp",
+  //             "feature": false
+  //           },
+  //           {
+  //             "name": "stock_code",
+  //             "physicalType": "Utf8",
+  //             "semanticType": "Categorical",
+  //             "feature": true
+  //           },
+  //           {
+  //             "name": "stock_family",
+  //             "physicalType": "Utf8",
+  //             "semanticType": "Categorical",
+  //             "feature": true
+  //           },
+  //           {
+  //             "name": "first_price",
   //             "physicalType": "Float64",
   //             "semanticType": "Numerical",
-  //             "feature": true
+  //             "feature": false
   //           }
-  //         ],
-  //         "primaryKey": "event_id",
-  //         "featureTimePolicy": "Static"
+  //         ]
   //       }
   //     }
   //   ],
@@ -4643,7 +4810,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events",
+  //   "name": "products",
   //   "uid": "a577ec80-2558-5740-88b6-155296d2e599",
   //   "resourceVersion": "42"
   // }
@@ -4691,18 +4858,19 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "spec": {
   //     "data": {
   //       "tableRef": {
-  //         "name": "events",
+  //         "name": "products",
   //         "uid": "17bfeac6-baf4-5465-ae61-1fcd073ab5f2",
   //         "generation": 1,
   //         "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
   //       },
   //       "expectedTableDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6",
   //       "coverage": {
-  //         "completeThrough": "2026-05-12T10:00:00Z"
+  //         "completeFrom": "2009-12-01T07:45:00Z",
+  //         "completeThrough": "2011-12-09T12:50:00Z"
   //       },
   //       "source": {
   //         "mode": "ResolveCurrent"
@@ -4717,7 +4885,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -4725,14 +4893,15 @@ service CatalogService {
   //   "spec": {
   //     "data": {
   //       "tableRef": {
-  //         "name": "events",
+  //         "name": "products",
   //         "uid": "17bfeac6-baf4-5465-ae61-1fcd073ab5f2",
   //         "generation": 1,
   //         "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
   //       },
   //       "expectedTableDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6",
   //       "coverage": {
-  //         "completeThrough": "2026-05-12T10:00:00Z"
+  //         "completeFrom": "2009-12-01T07:45:00Z",
+  //         "completeThrough": "2011-12-09T12:50:00Z"
   //       },
   //       "source": {
   //         "mode": "ResolveCurrent"
@@ -4750,7 +4919,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot"
+  //   "name": "products-snapshot"
   // }
   // ```
   //
@@ -4759,7 +4928,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -4767,14 +4936,15 @@ service CatalogService {
   //   "spec": {
   //     "data": {
   //       "tableRef": {
-  //         "name": "events",
+  //         "name": "products",
   //         "uid": "17bfeac6-baf4-5465-ae61-1fcd073ab5f2",
   //         "generation": 1,
   //         "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
   //       },
   //       "expectedTableDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6",
   //       "coverage": {
-  //         "completeThrough": "2026-05-12T10:00:00Z"
+  //         "completeFrom": "2009-12-01T07:45:00Z",
+  //         "completeThrough": "2011-12-09T12:50:00Z"
   //       },
   //       "source": {
   //         "mode": "ResolveCurrent"
@@ -4803,7 +4973,7 @@ service CatalogService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "events-snapshot",
+  //       "name": "products-snapshot",
   //       "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //       "resourceVersion": "42",
   //       "generation": "1",
@@ -4811,14 +4981,15 @@ service CatalogService {
   //       "spec": {
   //         "data": {
   //           "tableRef": {
-  //             "name": "events",
+  //             "name": "products",
   //             "uid": "17bfeac6-baf4-5465-ae61-1fcd073ab5f2",
   //             "generation": 1,
   //             "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
   //           },
   //           "expectedTableDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6",
   //           "coverage": {
-  //             "completeThrough": "2026-05-12T10:00:00Z"
+  //             "completeFrom": "2009-12-01T07:45:00Z",
+  //             "completeThrough": "2011-12-09T12:50:00Z"
   //           },
   //           "source": {
   //             "mode": "ResolveCurrent"
@@ -4839,7 +5010,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa"
   // }
   // ```
@@ -4851,7 +5022,7 @@ service CatalogService {
   //   "type": "WATCH_EVENT_TYPE_SNAPSHOT",
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "events-snapshot",
+  //     "name": "products-snapshot",
   //     "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -4859,14 +5030,15 @@ service CatalogService {
   //     "spec": {
   //       "data": {
   //         "tableRef": {
-  //           "name": "events",
+  //           "name": "products",
   //           "uid": "17bfeac6-baf4-5465-ae61-1fcd073ab5f2",
   //           "generation": 1,
   //           "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
   //         },
   //         "expectedTableDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6",
   //         "coverage": {
-  //           "completeThrough": "2026-05-12T10:00:00Z"
+  //           "completeFrom": "2009-12-01T07:45:00Z",
+  //           "completeThrough": "2011-12-09T12:50:00Z"
   //         },
   //         "source": {
   //           "mode": "ResolveCurrent"
@@ -4886,7 +5058,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "resourceVersion": "42"
   // }
@@ -4897,7 +5069,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -4905,14 +5077,15 @@ service CatalogService {
   //   "spec": {
   //     "data": {
   //       "tableRef": {
-  //         "name": "events",
+  //         "name": "products",
   //         "uid": "17bfeac6-baf4-5465-ae61-1fcd073ab5f2",
   //         "generation": 1,
   //         "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
   //       },
   //       "expectedTableDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6",
   //       "coverage": {
-  //         "completeThrough": "2026-05-12T10:00:00Z"
+  //         "completeFrom": "2009-12-01T07:45:00Z",
+  //         "completeThrough": "2011-12-09T12:50:00Z"
   //       },
   //       "source": {
   //         "mode": "ResolveCurrent"
@@ -4930,7 +5103,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa"
   // }
   // ```
@@ -4957,7 +5130,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "podName": "worker-0",
   //   "container": "main",
@@ -4984,7 +5157,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "pageSize": 10
   // }
@@ -5016,7 +5189,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "manifestDigest": "sha256:c687d66a4fa16752ac849be49935d560250318839e5e350e3aa129c2d732a103",
   //   "fileIndex": 0,
@@ -5039,7 +5212,27 @@ service CatalogService {
   //   },
   //   "columns": [
   //     {
-  //       "name": "value",
+  //       "name": "id",
+  //       "dataType": "int64",
+  //       "nullable": false
+  //     },
+  //     {
+  //       "name": "created_at",
+  //       "dataType": "timestamp_ns_utc",
+  //       "nullable": false
+  //     },
+  //     {
+  //       "name": "stock_code",
+  //       "dataType": "utf8",
+  //       "nullable": false
+  //     },
+  //     {
+  //       "name": "stock_family",
+  //       "dataType": "utf8",
+  //       "nullable": false
+  //     },
+  //     {
+  //       "name": "first_price",
   //       "dataType": "float64",
   //       "nullable": false
   //     }
@@ -5048,13 +5241,45 @@ service CatalogService {
   //     {
   //       "values": [
   //         {
-  //           "text": "12.5"
+  //           "text": "1"
+  //         },
+  //         {
+  //           "text": "1259653500000000000"
+  //         },
+  //         {
+  //           "text": "21232"
+  //         },
+  //         {
+  //           "text": "212"
+  //         },
+  //         {
+  //           "text": "1.25"
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "values": [
+  //         {
+  //           "text": "2"
+  //         },
+  //         {
+  //           "text": "1259653500000000000"
+  //         },
+  //         {
+  //           "text": "21523"
+  //         },
+  //         {
+  //           "text": "215"
+  //         },
+  //         {
+  //           "text": "5.95"
   //         }
   //       ]
   //     }
   //   ],
-  //   "totalRows": "1",
-  //   "nextRowOffset": "1"
+  //   "totalRows": "4619",
+  //   "nextRowOffset": "2",
+  //   "hasMore": true
   // }
   // ```
   rpc PreviewTableSnapshot(PreviewArtifactRequest) returns (PreviewArtifactResponse);
@@ -5067,7 +5292,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "manifestDigest": "sha256:c687d66a4fa16752ac849be49935d560250318839e5e350e3aa129c2d732a103",
   //   "reportIndex": 0
@@ -5079,9 +5304,9 @@ service CatalogService {
   // ```json
   // {
   //   "manifestDigest": "sha256:c687d66a4fa16752ac849be49935d560250318839e5e350e3aa129c2d732a103",
-  //   "reportDigest": "sha256:a6b345e5e70e15b2fc0f0ff12ee71a924bb2bf5cb188f7e4ddd777439158fbc3",
+  //   "reportDigest": "sha256:090960af65b96997c6346653055b9da481ea96736f4c24dade3ffceb97e45548",
   //   "totalReports": 1,
-  //   "reportJson": "{\"approximatedValues\":0,\"completedWorkUnits\":1,\"contractVersion\":\"prokrust.normalization-report/v1\",\"executionDigest\":\"sha256:c00852418ca9e497cc9d5476f60cfb1904913e3776b3afe7cd72707ce3f9ec20\",\"maxRowBytes\":32,\"normalizerVersion\":\"v1\",\"nullCounts\":{\"value\":1},\"omittedColumnCount\":0,\"omittedColumns\":[],\"omittedColumnsTruncated\":false,\"plan\":{\"digest\":\"sha256:7e4c5af2ebf1c7a0d9216f38873d6532edde5ca58f19471ecf3cc96c0b3238ae\",\"mediaType\":\"application/vnd.prokrust.conversion-plan.v1+json\",\"sizeBytes\":512,\"uri\":\"s3://analytics-artifacts/conversion/plan.json\"},\"rowCount\":128,\"timezoneDatabaseVersion\":\"2026a\",\"unitReports\":[{\"digest\":\"sha256:376cf378769b0646d2a87aaab7938bc0ae9d559aca19eff610390edb0ffa88bc\",\"mediaType\":\"application/vnd.prokrust.normalization-report.v1+json\",\"sizeBytes\":128,\"uri\":\"s3://analytics-artifacts/conversion/unit-report.json\"}],\"workUnits\":1}"
+  //   "reportJson": "{\"approximatedValues\":0,\"completedWorkUnits\":1,\"contractVersion\":\"prokrust.normalization-report/v1\",\"executionDigest\":\"sha256:c00852418ca9e497cc9d5476f60cfb1904913e3776b3afe7cd72707ce3f9ec20\",\"maxRowBytes\":32,\"normalizerVersion\":\"v1\",\"nullCounts\":{\"created_at\":0,\"first_price\":0,\"id\":0,\"stock_code\":0,\"stock_family\":0},\"omittedColumnCount\":0,\"omittedColumns\":[],\"omittedColumnsTruncated\":false,\"plan\":{\"digest\":\"sha256:7e4c5af2ebf1c7a0d9216f38873d6532edde5ca58f19471ecf3cc96c0b3238ae\",\"mediaType\":\"application/vnd.prokrust.conversion-plan.v1+json\",\"sizeBytes\":512,\"uri\":\"s3://analytics-artifacts/conversion/plan.json\"},\"rowCount\":4619,\"timezoneDatabaseVersion\":\"2026a\",\"unitReports\":[{\"digest\":\"sha256:376cf378769b0646d2a87aaab7938bc0ae9d559aca19eff610390edb0ffa88bc\",\"mediaType\":\"application/vnd.prokrust.normalization-report.v1+json\",\"sizeBytes\":128,\"uri\":\"s3://analytics-artifacts/conversion/unit-report.json\"}],\"workUnits\":1}"
   // }
   // ```
   rpc GetTableSnapshotConversionReport(GetConversionReportRequest) returns (ConversionReportResponse);
@@ -5094,7 +5319,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-snapshot",
+  //   "name": "products-snapshot",
   //   "uid": "db607470-6181-53ce-91b8-615446c4e0fa",
   //   "manifestDigest": "sha256:c687d66a4fa16752ac849be49935d560250318839e5e350e3aa129c2d732a103",
   //   "fileIndex": 0
@@ -5127,12 +5352,12 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph",
+  //   "name": "products-graph",
   //   "spec": {
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "tableRef": {
-  //           "name": "events"
+  //           "name": "products"
   //         }
   //       }
   //     },
@@ -5146,16 +5371,16 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph",
+  //   "name": "products-graph",
   //   "uid": "21668e0d-cd17-5cdd-bd22-6c0b584b21a9",
   //   "resourceVersion": "42",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "tableRef": {
-  //           "name": "events"
+  //           "name": "products"
   //         }
   //       }
   //     },
@@ -5173,14 +5398,14 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph",
+  //   "name": "products-graph",
   //   "uid": "21668e0d-cd17-5cdd-bd22-6c0b584b21a9",
   //   "resourceVersion": "42",
   //   "spec": {
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "tableRef": {
-  //           "name": "archived-events"
+  //           "name": "archived-products"
   //         }
   //       }
   //     },
@@ -5194,16 +5419,16 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph",
+  //   "name": "products-graph",
   //   "uid": "21668e0d-cd17-5cdd-bd22-6c0b584b21a9",
   //   "resourceVersion": "43",
   //   "generation": "2",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "tableRef": {
-  //           "name": "archived-events"
+  //           "name": "archived-products"
   //         }
   //       }
   //     },
@@ -5220,7 +5445,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph"
+  //   "name": "products-graph"
   // }
   // ```
   //
@@ -5229,16 +5454,16 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph",
+  //   "name": "products-graph",
   //   "uid": "21668e0d-cd17-5cdd-bd22-6c0b584b21a9",
   //   "resourceVersion": "42",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "tables": {
-  //       "events": {
+  //       "products": {
   //         "tableRef": {
-  //           "name": "events"
+  //           "name": "products"
   //         }
   //       }
   //     },
@@ -5266,16 +5491,16 @@ service CatalogService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "events-graph",
+  //       "name": "products-graph",
   //       "uid": "21668e0d-cd17-5cdd-bd22-6c0b584b21a9",
   //       "resourceVersion": "42",
   //       "generation": "1",
   //       "creationTimestamp": "2026-05-12T10:00:00Z",
   //       "spec": {
   //         "tables": {
-  //           "events": {
+  //           "products": {
   //             "tableRef": {
-  //               "name": "events"
+  //               "name": "products"
   //             }
   //           }
   //         },
@@ -5296,11 +5521,11 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph-snapshot",
+  //   "name": "products-graph-snapshot",
   //   "spec": {
   //     "data": {
   //       "graphRef": {
-  //         "name": "events-graph",
+  //         "name": "products-graph",
   //         "uid": "07a43e9d-0b29-5681-a27f-3eeb77e209be",
   //         "generation": 1,
   //         "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
@@ -5309,8 +5534,8 @@ service CatalogService {
   //       "formatVersion": "prokrust.graph/v2",
   //       "samplerVersion": "prokrust.sampler/v1",
   //       "tableSnapshots": {
-  //         "events": {
-  //           "name": "events-snapshot",
+  //         "products": {
+  //           "name": "products-snapshot",
   //           "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226",
   //           "artifactDigest": "sha256:a24f9f019381d4c071608fa7ed700a44ea2879f0d1ae614069668671e13af510",
   //           "dataIdentity": "sha256:8a2144119702b4ffb0b24b311c4667ce8e22cdcc420c24b8abe5b7f0d87099ad"
@@ -5326,7 +5551,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph-snapshot",
+  //   "name": "products-graph-snapshot",
   //   "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -5334,7 +5559,7 @@ service CatalogService {
   //   "spec": {
   //     "data": {
   //       "graphRef": {
-  //         "name": "events-graph",
+  //         "name": "products-graph",
   //         "uid": "07a43e9d-0b29-5681-a27f-3eeb77e209be",
   //         "generation": 1,
   //         "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
@@ -5343,8 +5568,8 @@ service CatalogService {
   //       "formatVersion": "prokrust.graph/v2",
   //       "samplerVersion": "prokrust.sampler/v1",
   //       "tableSnapshots": {
-  //         "events": {
-  //           "name": "events-snapshot",
+  //         "products": {
+  //           "name": "products-snapshot",
   //           "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226",
   //           "artifactDigest": "sha256:a24f9f019381d4c071608fa7ed700a44ea2879f0d1ae614069668671e13af510",
   //           "dataIdentity": "sha256:8a2144119702b4ffb0b24b311c4667ce8e22cdcc420c24b8abe5b7f0d87099ad"
@@ -5363,7 +5588,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph-snapshot"
+  //   "name": "products-graph-snapshot"
   // }
   // ```
   //
@@ -5372,7 +5597,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph-snapshot",
+  //   "name": "products-graph-snapshot",
   //   "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -5380,7 +5605,7 @@ service CatalogService {
   //   "spec": {
   //     "data": {
   //       "graphRef": {
-  //         "name": "events-graph",
+  //         "name": "products-graph",
   //         "uid": "07a43e9d-0b29-5681-a27f-3eeb77e209be",
   //         "generation": 1,
   //         "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
@@ -5389,8 +5614,8 @@ service CatalogService {
   //       "formatVersion": "prokrust.graph/v2",
   //       "samplerVersion": "prokrust.sampler/v1",
   //       "tableSnapshots": {
-  //         "events": {
-  //           "name": "events-snapshot",
+  //         "products": {
+  //           "name": "products-snapshot",
   //           "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226",
   //           "artifactDigest": "sha256:a24f9f019381d4c071608fa7ed700a44ea2879f0d1ae614069668671e13af510",
   //           "dataIdentity": "sha256:8a2144119702b4ffb0b24b311c4667ce8e22cdcc420c24b8abe5b7f0d87099ad"
@@ -5420,7 +5645,7 @@ service CatalogService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "events-graph-snapshot",
+  //       "name": "products-graph-snapshot",
   //       "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2",
   //       "resourceVersion": "42",
   //       "generation": "1",
@@ -5428,7 +5653,7 @@ service CatalogService {
   //       "spec": {
   //         "data": {
   //           "graphRef": {
-  //             "name": "events-graph",
+  //             "name": "products-graph",
   //             "uid": "07a43e9d-0b29-5681-a27f-3eeb77e209be",
   //             "generation": 1,
   //             "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
@@ -5437,8 +5662,8 @@ service CatalogService {
   //           "formatVersion": "prokrust.graph/v2",
   //           "samplerVersion": "prokrust.sampler/v1",
   //           "tableSnapshots": {
-  //             "events": {
-  //               "name": "events-snapshot",
+  //             "products": {
+  //               "name": "products-snapshot",
   //               "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226",
   //               "artifactDigest": "sha256:a24f9f019381d4c071608fa7ed700a44ea2879f0d1ae614069668671e13af510",
   //               "dataIdentity": "sha256:8a2144119702b4ffb0b24b311c4667ce8e22cdcc420c24b8abe5b7f0d87099ad"
@@ -5460,7 +5685,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph-snapshot",
+  //   "name": "products-graph-snapshot",
   //   "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2"
   // }
   // ```
@@ -5472,7 +5697,7 @@ service CatalogService {
   //   "type": "WATCH_EVENT_TYPE_SNAPSHOT",
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "events-graph-snapshot",
+  //     "name": "products-graph-snapshot",
   //     "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -5480,7 +5705,7 @@ service CatalogService {
   //     "spec": {
   //       "data": {
   //         "graphRef": {
-  //           "name": "events-graph",
+  //           "name": "products-graph",
   //           "uid": "07a43e9d-0b29-5681-a27f-3eeb77e209be",
   //           "generation": 1,
   //           "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
@@ -5489,8 +5714,8 @@ service CatalogService {
   //         "formatVersion": "prokrust.graph/v2",
   //         "samplerVersion": "prokrust.sampler/v1",
   //         "tableSnapshots": {
-  //           "events": {
-  //             "name": "events-snapshot",
+  //           "products": {
+  //             "name": "products-snapshot",
   //             "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226",
   //             "artifactDigest": "sha256:a24f9f019381d4c071608fa7ed700a44ea2879f0d1ae614069668671e13af510",
   //             "dataIdentity": "sha256:8a2144119702b4ffb0b24b311c4667ce8e22cdcc420c24b8abe5b7f0d87099ad"
@@ -5511,7 +5736,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph-snapshot",
+  //   "name": "products-graph-snapshot",
   //   "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2",
   //   "resourceVersion": "42"
   // }
@@ -5522,7 +5747,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph-snapshot",
+  //   "name": "products-graph-snapshot",
   //   "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -5530,7 +5755,7 @@ service CatalogService {
   //   "spec": {
   //     "data": {
   //       "graphRef": {
-  //         "name": "events-graph",
+  //         "name": "products-graph",
   //         "uid": "07a43e9d-0b29-5681-a27f-3eeb77e209be",
   //         "generation": 1,
   //         "semanticDigest": "sha256:4c4ed1afbfdaa1e4c3bf7bbb82d730cecb7e384da91eea4f3cc093fd545524d6"
@@ -5539,8 +5764,8 @@ service CatalogService {
   //       "formatVersion": "prokrust.graph/v2",
   //       "samplerVersion": "prokrust.sampler/v1",
   //       "tableSnapshots": {
-  //         "events": {
-  //           "name": "events-snapshot",
+  //         "products": {
+  //           "name": "products-snapshot",
   //           "uid": "f5d66dad-e2ca-5db3-8ea8-7569d0eaa226",
   //           "artifactDigest": "sha256:a24f9f019381d4c071608fa7ed700a44ea2879f0d1ae614069668671e13af510",
   //           "dataIdentity": "sha256:8a2144119702b4ffb0b24b311c4667ce8e22cdcc420c24b8abe5b7f0d87099ad"
@@ -5559,7 +5784,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph-snapshot",
+  //   "name": "products-graph-snapshot",
   //   "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2"
   // }
   // ```
@@ -5586,7 +5811,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "events-graph-snapshot",
+  //   "name": "products-graph-snapshot",
   //   "uid": "6b0df018-5f6c-5e46-84ef-4fcb307f82b2",
   //   "podName": "worker-0",
   //   "container": "main",
@@ -5614,12 +5839,12 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "value-query",
+  //   "name": "price-query",
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
-  //     "pql": "PREDICT events.value FOR EACH events.event_id"
+  //     "pql": "PREDICT products.first_price FOR EACH products.id"
   //   }
   // }
   // ```
@@ -5629,16 +5854,16 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "value-query",
+  //   "name": "price-query",
   //   "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
   //   "resourceVersion": "42",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
-  //     "pql": "PREDICT events.value FOR EACH events.event_id"
+  //     "pql": "PREDICT products.first_price FOR EACH products.id"
   //   }
   // }
   // ```
@@ -5652,14 +5877,14 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "value-query",
+  //   "name": "price-query",
   //   "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
   //   "resourceVersion": "42",
   //   "spec": {
   //     "graphRef": {
   //       "name": "archived-graph"
   //     },
-  //     "pql": "PREDICT events.value FOR EACH events.event_id"
+  //     "pql": "PREDICT products.first_price FOR EACH products.id"
   //   }
   // }
   // ```
@@ -5669,7 +5894,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "value-query",
+  //   "name": "price-query",
   //   "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
   //   "resourceVersion": "43",
   //   "generation": "2",
@@ -5678,7 +5903,7 @@ service CatalogService {
   //     "graphRef": {
   //       "name": "archived-graph"
   //     },
-  //     "pql": "PREDICT events.value FOR EACH events.event_id"
+  //     "pql": "PREDICT products.first_price FOR EACH products.id"
   //   }
   // }
   // ```
@@ -5691,7 +5916,7 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "value-query"
+  //   "name": "price-query"
   // }
   // ```
   //
@@ -5700,16 +5925,16 @@ service CatalogService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "value-query",
+  //   "name": "price-query",
   //   "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
   //   "resourceVersion": "42",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "graphRef": {
-  //       "name": "events-graph"
+  //       "name": "products-graph"
   //     },
-  //     "pql": "PREDICT events.value FOR EACH events.event_id"
+  //     "pql": "PREDICT products.first_price FOR EACH products.id"
   //   }
   // }
   // ```
@@ -5733,16 +5958,16 @@ service CatalogService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "value-query",
+  //       "name": "price-query",
   //       "uid": "3001a61c-1c61-5f69-8131-1930387b24b2",
   //       "resourceVersion": "42",
   //       "generation": "1",
   //       "creationTimestamp": "2026-05-12T10:00:00Z",
   //       "spec": {
   //         "graphRef": {
-  //           "name": "events-graph"
+  //           "name": "products-graph"
   //         },
-  //         "pql": "PREDICT events.value FOR EACH events.event_id"
+  //         "pql": "PREDICT products.first_price FOR EACH products.id"
   //       }
   //     }
   //   ],
@@ -5767,7 +5992,7 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values",
+  //   "name": "train-prices",
   //   "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //   "resourceVersion": "42"
   // }
@@ -5779,18 +6004,18 @@ service TrainingService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "train-values",
+  //     "name": "train-prices",
   //     "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //     "resourceVersion": "42",
   //     "generation": "1",
   //     "creationTimestamp": "2026-05-12T10:00:00Z",
   //     "spec": {
   //       "queryRef": {
-  //         "name": "value-query"
+  //         "name": "price-query"
   //       },
   //       "graphSnapshotSource": {
   //         "kind": "SnapshotPreparation",
-  //         "name": "prepare-events"
+  //         "name": "prepare-products"
   //       },
   //       "split": {
   //         "type": "HashRatio",
@@ -5863,11 +6088,11 @@ service TrainingService {
   //     "spec": {
   //       "template": {
   //         "queryRef": {
-  //           "name": "value-query"
+  //           "name": "price-query"
   //         },
   //         "graphSnapshotSource": {
   //           "kind": "SnapshotPreparation",
-  //           "name": "prepare-events"
+  //           "name": "prepare-products"
   //         },
   //         "split": {
   //           "type": "HashRatio",
@@ -5956,7 +6181,7 @@ service TrainingService {
   //     "creationTimestamp": "2026-05-12T10:00:00Z",
   //     "spec": {
   //       "trainingRunRef": {
-  //         "name": "train-values",
+  //         "name": "train-prices",
   //         "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   //       },
   //       "trainingInputDigest": "sha256:3687160df24be8c71552288897860d810047857e4968c55c565c3e07c4c5dca6",
@@ -5985,14 +6210,14 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values",
+  //   "name": "train-prices",
   //   "spec": {
   //     "queryRef": {
-  //       "name": "value-query"
+  //       "name": "price-query"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "split": {
   //       "type": "HashRatio",
@@ -6039,18 +6264,18 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values",
+  //   "name": "train-prices",
   //   "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //   "resourceVersion": "42",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "queryRef": {
-  //       "name": "value-query"
+  //       "name": "price-query"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "split": {
   //       "type": "HashRatio",
@@ -6100,7 +6325,7 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values"
+  //   "name": "train-prices"
   // }
   // ```
   //
@@ -6109,18 +6334,18 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values",
+  //   "name": "train-prices",
   //   "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //   "resourceVersion": "42",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "queryRef": {
-  //       "name": "value-query"
+  //       "name": "price-query"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "split": {
   //       "type": "HashRatio",
@@ -6181,18 +6406,18 @@ service TrainingService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "train-values",
+  //       "name": "train-prices",
   //       "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //       "resourceVersion": "42",
   //       "generation": "1",
   //       "creationTimestamp": "2026-05-12T10:00:00Z",
   //       "spec": {
   //         "queryRef": {
-  //           "name": "value-query"
+  //           "name": "price-query"
   //         },
   //         "graphSnapshotSource": {
   //           "kind": "SnapshotPreparation",
-  //           "name": "prepare-events"
+  //           "name": "prepare-products"
   //         },
   //         "split": {
   //           "type": "HashRatio",
@@ -6245,7 +6470,7 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values",
+  //   "name": "train-prices",
   //   "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   // }
   // ```
@@ -6257,18 +6482,18 @@ service TrainingService {
   //   "type": "WATCH_EVENT_TYPE_SNAPSHOT",
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "train-values",
+  //     "name": "train-prices",
   //     "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //     "resourceVersion": "42",
   //     "generation": "1",
   //     "creationTimestamp": "2026-05-12T10:00:00Z",
   //     "spec": {
   //       "queryRef": {
-  //         "name": "value-query"
+  //         "name": "price-query"
   //       },
   //       "graphSnapshotSource": {
   //         "kind": "SnapshotPreparation",
-  //         "name": "prepare-events"
+  //         "name": "prepare-products"
   //       },
   //       "split": {
   //         "type": "HashRatio",
@@ -6319,7 +6544,7 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values",
+  //   "name": "train-prices",
   //   "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //   "resourceVersion": "42"
   // }
@@ -6330,18 +6555,18 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values",
+  //   "name": "train-prices",
   //   "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //   "resourceVersion": "43",
   //   "generation": "1",
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "queryRef": {
-  //       "name": "value-query"
+  //       "name": "price-query"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "split": {
   //       "type": "HashRatio",
@@ -6394,7 +6619,7 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values",
+  //   "name": "train-prices",
   //   "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   // }
   // ```
@@ -6421,7 +6646,7 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values",
+  //   "name": "train-prices",
   //   "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //   "podName": "worker-0",
   //   "container": "main",
@@ -6450,7 +6675,7 @@ service TrainingService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "train-values",
+  //   "name": "train-prices",
   //   "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   // }
   // ```
@@ -6478,7 +6703,7 @@ service TrainingService {
   //   "scope": {
   //     "resourceKind": "TrainingRun",
   //     "namespace": "analytics",
-  //     "name": "train-values",
+  //     "name": "train-prices",
   //     "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   //   }
   // }
@@ -6516,7 +6741,7 @@ service TrainingService {
   //   "scope": {
   //     "resourceKind": "TrainingRun",
   //     "namespace": "analytics",
-  //     "name": "train-values",
+  //     "name": "train-prices",
   //     "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //     "attemptUid": "02c42918-e4a6-5009-a3fd-cf5ec3ec60cd"
   //   },
@@ -6562,7 +6787,7 @@ service TrainingService {
   //   "scope": {
   //     "resourceKind": "TrainingRun",
   //     "namespace": "analytics",
-  //     "name": "train-values",
+  //     "name": "train-prices",
   //     "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //     "attemptUid": "02c42918-e4a6-5009-a3fd-cf5ec3ec60cd"
   //   },
@@ -6601,7 +6826,7 @@ service TrainingService {
   //   "scope": {
   //     "resourceKind": "TrainingRun",
   //     "namespace": "analytics",
-  //     "name": "train-values",
+  //     "name": "train-prices",
   //     "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd",
   //     "attemptUid": "02c42918-e4a6-5009-a3fd-cf5ec3ec60cd"
   //   }
@@ -6632,11 +6857,11 @@ service TrainingService {
   //   "spec": {
   //     "template": {
   //       "queryRef": {
-  //         "name": "value-query"
+  //         "name": "price-query"
   //       },
   //       "graphSnapshotSource": {
   //         "kind": "SnapshotPreparation",
-  //         "name": "prepare-events"
+  //         "name": "prepare-products"
   //       },
   //       "split": {
   //         "type": "HashRatio",
@@ -6709,11 +6934,11 @@ service TrainingService {
   //   "spec": {
   //     "template": {
   //       "queryRef": {
-  //         "name": "value-query"
+  //         "name": "price-query"
   //       },
   //       "graphSnapshotSource": {
   //         "kind": "SnapshotPreparation",
-  //         "name": "prepare-events"
+  //         "name": "prepare-products"
   //       },
   //       "split": {
   //         "type": "HashRatio",
@@ -6798,11 +7023,11 @@ service TrainingService {
   //   "spec": {
   //     "template": {
   //       "queryRef": {
-  //         "name": "value-query"
+  //         "name": "price-query"
   //       },
   //       "graphSnapshotSource": {
   //         "kind": "SnapshotPreparation",
-  //         "name": "prepare-events"
+  //         "name": "prepare-products"
   //       },
   //       "split": {
   //         "type": "HashRatio",
@@ -6889,11 +7114,11 @@ service TrainingService {
   //       "spec": {
   //         "template": {
   //           "queryRef": {
-  //             "name": "value-query"
+  //             "name": "price-query"
   //           },
   //           "graphSnapshotSource": {
   //             "kind": "SnapshotPreparation",
-  //             "name": "prepare-events"
+  //             "name": "prepare-products"
   //           },
   //           "split": {
   //             "type": "HashRatio",
@@ -6984,11 +7209,11 @@ service TrainingService {
   //     "spec": {
   //       "template": {
   //         "queryRef": {
-  //           "name": "value-query"
+  //           "name": "price-query"
   //         },
   //         "graphSnapshotSource": {
   //           "kind": "SnapshotPreparation",
-  //           "name": "prepare-events"
+  //           "name": "prepare-products"
   //         },
   //         "split": {
   //           "type": "HashRatio",
@@ -7076,11 +7301,11 @@ service TrainingService {
   //   "spec": {
   //     "template": {
   //       "queryRef": {
-  //         "name": "value-query"
+  //         "name": "price-query"
   //       },
   //       "graphSnapshotSource": {
   //         "kind": "SnapshotPreparation",
-  //         "name": "prepare-events"
+  //         "name": "prepare-products"
   //       },
   //       "split": {
   //         "type": "HashRatio",
@@ -7168,7 +7393,7 @@ service TrainingService {
   //   "creationTimestamp": "2026-05-12T10:00:00Z",
   //   "spec": {
   //     "trainingRunRef": {
-  //       "name": "train-values",
+  //       "name": "train-prices",
   //       "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   //     },
   //     "trainingInputDigest": "sha256:3687160df24be8c71552288897860d810047857e4968c55c565c3e07c4c5dca6",
@@ -7241,7 +7466,7 @@ service TrainingService {
   //       "creationTimestamp": "2026-05-12T10:00:00Z",
   //       "spec": {
   //         "trainingRunRef": {
-  //           "name": "train-values",
+  //           "name": "train-prices",
   //           "uid": "91c90b29-d618-5dbf-bc4b-391c5aababcd"
   //         },
   //         "trainingInputDigest": "sha256:3687160df24be8c71552288897860d810047857e4968c55c565c3e07c4c5dca6",
@@ -7279,7 +7504,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //   "resourceVersion": "42"
   // }
@@ -7291,7 +7516,7 @@ service PredictionService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "predict-values",
+  //     "name": "predict-prices",
   //     "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -7299,11 +7524,11 @@ service PredictionService {
   //     "spec": {
   //       "modelSource": {
   //         "kind": "TrainingRun",
-  //         "name": "train-values"
+  //         "name": "train-prices"
   //       },
   //       "graphSnapshotSource": {
   //         "kind": "SnapshotPreparation",
-  //         "name": "prepare-events"
+  //         "name": "prepare-products"
   //       },
   //       "resources": {
   //         "requests": {
@@ -7320,7 +7545,8 @@ service PredictionService {
   //       "output": {
   //         "format": "Parquet",
   //         "partitionCount": 1
-  //       }
+  //       },
+  //       "population": "AllEligible"
   //     }
   //   },
   //   "deletionRequested": true
@@ -7335,7 +7561,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "values-endpoint",
+  //   "name": "prices-endpoint",
   //   "uid": "4291cf99-e041-5561-880f-9eb306515b82",
   //   "resourceVersion": "42"
   // }
@@ -7347,7 +7573,7 @@ service PredictionService {
   // {
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "values-endpoint",
+  //     "name": "prices-endpoint",
   //     "uid": "4291cf99-e041-5561-880f-9eb306515b82",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -7355,11 +7581,11 @@ service PredictionService {
   //     "spec": {
   //       "modelSource": {
   //         "kind": "TrainingRun",
-  //         "name": "train-values"
+  //         "name": "train-prices"
   //       },
   //       "graphSnapshotSource": {
   //         "kind": "SnapshotPreparation",
-  //         "name": "prepare-events"
+  //         "name": "prepare-products"
   //       },
   //       "resources": {
   //         "requests": {
@@ -7386,23 +7612,24 @@ service PredictionService {
   // }
   // ```
   rpc DeleteInferenceEndpoint(DeleteResourceRequest) returns (DeleteResourceResponse);
-  // Create a PredictionRun in the workspace from its complete Kubernetes spec. Kubernetes
-  // admission validates the spec before the resource is created.
+  // Create a PredictionRun from its complete Kubernetes spec. This static query estimates
+  // first_price for each product. Every product already has a price, so use AllEligible
+  // to score those rows. Omit population to score only rows with missing labels.
   //
   // **Request**
   //
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "spec": {
   //     "modelSource": {
   //       "kind": "TrainingRun",
-  //       "name": "train-values"
+  //       "name": "train-prices"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "resources": {
   //       "requests": {
@@ -7419,7 +7646,8 @@ service PredictionService {
   //     "output": {
   //       "format": "Parquet",
   //       "partitionCount": 1
-  //     }
+  //     },
+  //     "population": "AllEligible"
   //   }
   // }
   // ```
@@ -7429,7 +7657,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -7437,11 +7665,11 @@ service PredictionService {
   //   "spec": {
   //     "modelSource": {
   //       "kind": "TrainingRun",
-  //       "name": "train-values"
+  //       "name": "train-prices"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "resources": {
   //       "requests": {
@@ -7458,7 +7686,8 @@ service PredictionService {
   //     "output": {
   //       "format": "Parquet",
   //       "partitionCount": 1
-  //     }
+  //     },
+  //     "population": "AllEligible"
   //   }
   // }
   // ```
@@ -7471,7 +7700,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values"
+  //   "name": "predict-prices"
   // }
   // ```
   //
@@ -7480,7 +7709,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -7488,11 +7717,11 @@ service PredictionService {
   //   "spec": {
   //     "modelSource": {
   //       "kind": "TrainingRun",
-  //       "name": "train-values"
+  //       "name": "train-prices"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "resources": {
   //       "requests": {
@@ -7509,7 +7738,8 @@ service PredictionService {
   //     "output": {
   //       "format": "Parquet",
   //       "partitionCount": 1
-  //     }
+  //     },
+  //     "population": "AllEligible"
   //   }
   // }
   // ```
@@ -7533,7 +7763,7 @@ service PredictionService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "predict-values",
+  //       "name": "predict-prices",
   //       "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //       "resourceVersion": "42",
   //       "generation": "1",
@@ -7541,11 +7771,11 @@ service PredictionService {
   //       "spec": {
   //         "modelSource": {
   //           "kind": "TrainingRun",
-  //           "name": "train-values"
+  //           "name": "train-prices"
   //         },
   //         "graphSnapshotSource": {
   //           "kind": "SnapshotPreparation",
-  //           "name": "prepare-events"
+  //           "name": "prepare-products"
   //         },
   //         "resources": {
   //           "requests": {
@@ -7562,7 +7792,8 @@ service PredictionService {
   //         "output": {
   //           "format": "Parquet",
   //           "partitionCount": 1
-  //         }
+  //         },
+  //         "population": "AllEligible"
   //       }
   //     }
   //   ],
@@ -7578,7 +7809,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09"
   // }
   // ```
@@ -7590,7 +7821,7 @@ service PredictionService {
   //   "type": "WATCH_EVENT_TYPE_SNAPSHOT",
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "predict-values",
+  //     "name": "predict-prices",
   //     "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -7598,11 +7829,11 @@ service PredictionService {
   //     "spec": {
   //       "modelSource": {
   //         "kind": "TrainingRun",
-  //         "name": "train-values"
+  //         "name": "train-prices"
   //       },
   //       "graphSnapshotSource": {
   //         "kind": "SnapshotPreparation",
-  //         "name": "prepare-events"
+  //         "name": "prepare-products"
   //       },
   //       "resources": {
   //         "requests": {
@@ -7619,7 +7850,8 @@ service PredictionService {
   //       "output": {
   //         "format": "Parquet",
   //         "partitionCount": 1
-  //       }
+  //       },
+  //       "population": "AllEligible"
   //     }
   //   }
   // }
@@ -7633,7 +7865,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //   "resourceVersion": "42"
   // }
@@ -7644,7 +7876,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //   "resourceVersion": "43",
   //   "generation": "1",
@@ -7652,11 +7884,11 @@ service PredictionService {
   //   "spec": {
   //     "modelSource": {
   //       "kind": "TrainingRun",
-  //       "name": "train-values"
+  //       "name": "train-prices"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "resources": {
   //       "requests": {
@@ -7673,7 +7905,8 @@ service PredictionService {
   //     "output": {
   //       "format": "Parquet",
   //       "partitionCount": 1
-  //     }
+  //     },
+  //     "population": "AllEligible"
   //   },
   //   "annotations": {
   //     "ml.prokrust.ai/cancel": "true"
@@ -7689,7 +7922,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09"
   // }
   // ```
@@ -7716,7 +7949,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //   "podName": "worker-0",
   //   "container": "main",
@@ -7743,7 +7976,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //   "pageSize": 10
   // }
@@ -7775,7 +8008,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //   "manifestDigest": "sha256:c687d66a4fa16752ac849be49935d560250318839e5e350e3aa129c2d732a103",
   //   "fileIndex": 0,
@@ -7826,7 +8059,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "predict-values",
+  //   "name": "predict-prices",
   //   "uid": "7c787fd5-3835-58e1-8901-bd16ab9dec09",
   //   "manifestDigest": "sha256:c687d66a4fa16752ac849be49935d560250318839e5e350e3aa129c2d732a103",
   //   "fileIndex": 0
@@ -7859,15 +8092,15 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "values-endpoint",
+  //   "name": "prices-endpoint",
   //   "spec": {
   //     "modelSource": {
   //       "kind": "TrainingRun",
-  //       "name": "train-values"
+  //       "name": "train-prices"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "resources": {
   //       "requests": {
@@ -7897,7 +8130,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "values-endpoint",
+  //   "name": "prices-endpoint",
   //   "uid": "4291cf99-e041-5561-880f-9eb306515b82",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -7905,11 +8138,11 @@ service PredictionService {
   //   "spec": {
   //     "modelSource": {
   //       "kind": "TrainingRun",
-  //       "name": "train-values"
+  //       "name": "train-prices"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "resources": {
   //       "requests": {
@@ -7943,17 +8176,17 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "values-endpoint",
+  //   "name": "prices-endpoint",
   //   "uid": "4291cf99-e041-5561-880f-9eb306515b82",
   //   "resourceVersion": "42",
   //   "spec": {
   //     "modelSource": {
   //       "kind": "TrainingRun",
-  //       "name": "train-values"
+  //       "name": "train-prices"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "resources": {
   //       "requests": {
@@ -7983,7 +8216,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "values-endpoint",
+  //   "name": "prices-endpoint",
   //   "uid": "4291cf99-e041-5561-880f-9eb306515b82",
   //   "resourceVersion": "43",
   //   "generation": "2",
@@ -7991,11 +8224,11 @@ service PredictionService {
   //   "spec": {
   //     "modelSource": {
   //       "kind": "TrainingRun",
-  //       "name": "train-values"
+  //       "name": "train-prices"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "resources": {
   //       "requests": {
@@ -8028,7 +8261,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "values-endpoint"
+  //   "name": "prices-endpoint"
   // }
   // ```
   //
@@ -8037,7 +8270,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "values-endpoint",
+  //   "name": "prices-endpoint",
   //   "uid": "4291cf99-e041-5561-880f-9eb306515b82",
   //   "resourceVersion": "42",
   //   "generation": "1",
@@ -8045,11 +8278,11 @@ service PredictionService {
   //   "spec": {
   //     "modelSource": {
   //       "kind": "TrainingRun",
-  //       "name": "train-values"
+  //       "name": "train-prices"
   //     },
   //     "graphSnapshotSource": {
   //       "kind": "SnapshotPreparation",
-  //       "name": "prepare-events"
+  //       "name": "prepare-products"
   //     },
   //     "resources": {
   //       "requests": {
@@ -8093,7 +8326,7 @@ service PredictionService {
   //   "resources": [
   //     {
   //       "namespace": "analytics",
-  //       "name": "values-endpoint",
+  //       "name": "prices-endpoint",
   //       "uid": "4291cf99-e041-5561-880f-9eb306515b82",
   //       "resourceVersion": "42",
   //       "generation": "1",
@@ -8101,11 +8334,11 @@ service PredictionService {
   //       "spec": {
   //         "modelSource": {
   //           "kind": "TrainingRun",
-  //           "name": "train-values"
+  //           "name": "train-prices"
   //         },
   //         "graphSnapshotSource": {
   //           "kind": "SnapshotPreparation",
-  //           "name": "prepare-events"
+  //           "name": "prepare-products"
   //         },
   //         "resources": {
   //           "requests": {
@@ -8141,7 +8374,7 @@ service PredictionService {
   // ```json
   // {
   //   "namespace": "analytics",
-  //   "name": "values-endpoint",
+  //   "name": "prices-endpoint",
   //   "uid": "4291cf99-e041-5561-880f-9eb306515b82"
   // }
   // ```
@@ -8153,7 +8386,7 @@ service PredictionService {
   //   "type": "WATCH_EVENT_TYPE_SNAPSHOT",
   //   "resource": {
   //     "namespace": "analytics",
-  //     "name": "values-endpoint",
+  //     "name": "prices-endpoint",
   //     "uid": "4291cf99-e041-5561-880f-9eb306515b82",
   //     "resourceVersion": "42",
   //     "generation": "1",
@@ -8161,11 +8394,11 @@ service PredictionService {
   //     "spec": {
   //       "modelSource": {
   //         "kind": "TrainingRun",
-  //         "name": "train-values"
+  //         "name": "train-prices"
   //       },
   //       "graphSnapshotSource": {
   //         "kind": "SnapshotPreparation",
-  //         "name": "prepare-events"
+  //         "name": "prepare-products"
   //       },
   //       "resources": {
   //         "requests": {
